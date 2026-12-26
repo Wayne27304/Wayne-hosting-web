@@ -170,7 +170,7 @@
                 </div>
                 <div class="mt-4 md:mt-0 flex items-center gap-2 font-mono text-xs text-slate-500">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span data-i18n="nodes_refresh">Upptime 每 5 分鐘檢查一次</span>
+                    <span data-i18n="nodes_refresh">每 5 分鐘即時檢查</span>
                 </div>
             </div>
 
@@ -529,7 +529,7 @@ view-distance=10</code></pre>
                 hero_btn_nodes: '查看即時服務狀態',
                 nodes_title: '服務狀態',
                 nodes_subtitle: '節點：美國 ×2、台灣 ×1、馬來西亞 ×1。以下為各項服務的即時狀態，由 Upptime 監控',
-                nodes_refresh: 'Upptime 每 5 分鐘檢查一次',
+                nodes_refresh: '每 5 分鐘即時檢查',
                 th_region: '',
                 th_location: '服務',
                 th_env: '網址',
@@ -599,7 +599,7 @@ view-distance=10</code></pre>
                 hero_btn_nodes: '查看实时服务状态',
                 nodes_title: '服务状态',
                 nodes_subtitle: '节点：美国 ×2、台湾 ×1、马来西亚 ×1。以下为各项服务的实时状态，由 Upptime 监控',
-                nodes_refresh: 'Upptime 每 5 分钟检查一次',
+                nodes_refresh: '每 5 分钟实时检查',
                 th_region: '',
                 th_location: '服务',
                 th_env: '网址',
@@ -669,7 +669,7 @@ view-distance=10</code></pre>
                 hero_btn_nodes: 'View Live Service Status',
                 nodes_title: 'Service Status',
                 nodes_subtitle: 'Nodes: US ×2, Taiwan ×1, Malaysia ×1. Live status of each service, monitored by Upptime',
-                nodes_refresh: 'Checked by Upptime every 5 minutes',
+                nodes_refresh: 'Live checks every 5 minutes',
                 th_region: '',
                 th_location: 'Service',
                 th_env: 'URL',
@@ -794,7 +794,20 @@ view-distance=10</code></pre>
             try {
                 const res = await fetch(`${UPPTIME_SUMMARY}?t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) throw new Error(res.status);
-                services = await res.json();
+                const list = await res.json();
+                // summary.json 一天才彙總一次；即時狀態改讀每次檢查都更新的 history/*.yml
+                await Promise.all(list.map(async svc => {
+                    try {
+                        const y = await fetch(`https://raw.githubusercontent.com/Wayne27304/wayne27304.github.io/master/history/${encodeURIComponent(svc.slug)}.yml?t=${Date.now()}`, { cache: 'no-store' });
+                        if (!y.ok) return;
+                        const text = await y.text();
+                        const status = text.match(/^status:\s*(\w+)/m);
+                        const time = text.match(/^responseTime:\s*(\d+)/m);
+                        if (status) svc.status = status[1];
+                        if (time) svc.timeDay = Number(time[1]);
+                    } catch (e) { /* 保留 summary 的值 */ }
+                }));
+                services = list;
             } catch (e) {
                 if (!services) services = [];
             }
