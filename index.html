@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WayHost | 免費託管FreeHost</title>
-    <meta name="description" content="want Free Host? now use wayhost">
+    <title>WayHost｜免費雲端託管服務</title>
+    <meta name="description" content="WayHost 提供完全免費的雲端託管服務，支援 Python、Node.js、Java 與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時穩定運行。">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -30,7 +30,7 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        sans: ['Inter', 'Noto Sans TC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                         mono: ['JetBrains Mono', 'Menlo', 'monospace'],
                     }
                 }
@@ -59,9 +59,28 @@
         }
 
         .code-container {
-            background-color: #0f172a;
+            background-color: #0b1f3a;
             color: #f8fafc;
         }
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; letter-spacing: .01em; }
+        h1, h2, h3 { letter-spacing: -.01em; }
+        .hero-bg {
+            background:
+                radial-gradient(ellipse 60% 50% at 50% -10%, rgba(37, 99, 235, .10), transparent),
+                linear-gradient(rgba(15, 23, 42, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, .035) 1px, transparent 1px),
+                #f8fafc;
+            background-size: auto, 44px 44px, 44px 44px, auto;
+        }
+        .section-label {
+            display: inline-flex; align-items: center; gap: .5rem;
+            font-size: 11px; font-weight: 700; letter-spacing: .18em;
+            text-transform: uppercase; color: #2563eb; margin-bottom: .75rem;
+        }
+        .section-label::before { content: ''; width: 1.5rem; height: 2px; background: #2563eb; }
+        .stat-num { font-size: 1.75rem; font-weight: 800; color: #0b1f3a; line-height: 1.1; }
+        .stat-label { font-size: .75rem; color: #64748b; margin-top: .25rem; }
+        ::selection { background: #0b1f3a; color: #fff; }
     </style>
 </head>
 <body class="bg-white text-slate-900 min-h-screen flex flex-col selection:bg-slate-900 selection:text-white">
@@ -119,12 +138,18 @@
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
             </div>
+            <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto text-center">
+                <div><div class="stat-num">4</div><div class="stat-label" data-i18n="stat_nodes">服務節點</div></div>
+                <div><div class="stat-num">3</div><div class="stat-label" data-i18n="stat_regions">國家 / 地區</div></div>
+                <div><div class="stat-num">24/7</div><div class="stat-label" data-i18n="stat_uptime">全天候運行</div></div>
+                <div><div class="stat-num">$0</div><div class="stat-label" data-i18n="stat_price">完全免費</div></div>
+            </div>
 
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <section class="py-16 sm:py-24 bg-slate-50/50 border-b border-slate-200">
+    <section class="hero-bg py-20 sm:py-28 border-b border-slate-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 mb-6 shadow-sm">
@@ -135,19 +160,19 @@
             </div>
 
             <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
-                <span data-i18n="hero_title_1">完全免費且24小時運行的託管</span><br />
-                <span class="text-slate-600 font-normal" data-i18n="hero_title_2">只是節點穩定性...</span>
+                <span data-i18n="hero_title_1">穩定可靠的免費雲端託管</span><br />
+                <span class="text-slate-600 font-normal" data-i18n="hero_title_2">全天候運行，值得信賴</span>
             </h1>
 
             <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed" data-i18n="hero_desc">
-                專為開發者與玩家打造的託管平台。輕鬆部署 Python 、Node.js 服務、Java 應用與 Minecraft 伺服器，享多國節點
+                WayHost 為開發者、學生與社群提供完全免費的託管服務。支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時不間斷運行。
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer" 
                    class="w-full sm:w-auto px-6 py-3 rounded-lg bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition-all shadow-sm flex items-center justify-center gap-2">
                     <i class="fa-brands fa-discord text-base"></i>
-                    <span data-i18n="hero_btn_discord">加入 Discord 免費領取主機</span>
+                    <span data-i18n="hero_btn_discord">加入 Discord 建立伺服器</span>
                 </a>
                 <a href="#nodes" 
                    class="w-full sm:w-auto px-6 py-3 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all flex items-center justify-center gap-2 shadow-sm">
@@ -165,7 +190,8 @@
             
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight" data-i18n="nodes_title">服務狀態</h2>
+                    <div class="section-label">Status</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight" data-i18n="nodes_title">服務狀態</h2>
                     <p class="text-slate-500 text-xs sm:text-sm mt-1" data-i18n="nodes_subtitle">節點：美國 ×2、台灣 ×1、馬來西亞 ×1。以下為各項服務的即時狀態，由 Upptime 監控</p>
                 </div>
                 <div class="mt-4 md:mt-0 flex items-center gap-2 font-mono text-xs text-slate-500">
@@ -195,7 +221,7 @@
 
                 <div class="bg-slate-50 p-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
                     <div class="flex items-center gap-4">
-                        <span><i class="fa-solid fa-shield-halved text-slate-400 mr-1"></i> <span data-i18n="hw_ram">DDR3 . DDR4 快速記憶體</span></span>
+                        <span><i class="fa-solid fa-shield-halved text-slate-400 mr-1"></i> <span data-i18n="hw_ram">DDR3 / DDR4 記憶體</span></span>
                         <span><i class="fa-solid fa-bolt text-slate-400 mr-1"></i> <span data-i18n="hw_ssd">NVMe 高速固態硬碟</span></span>
                     </div>
                     <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" class="text-slate-900 font-semibold hover:underline" data-i18n="nodes_apply">
@@ -276,7 +302,7 @@
                             <span class="text-white font-bold flex items-center gap-2">
                                 <i class="fa-brands fa-python text-amber-400"></i> python-starter/bot.py
                             </span>
-                            <span class="text-[11px] text-slate-400">Memory Allocation: 100% Free</span>
+                            <span class="text-[11px] text-slate-400">Free Tier</span>
                         </div>
                         <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>import discord
 from discord.ext import commands
@@ -287,7 +313,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.event
 async def on_ready():
-    print(f"[WayHost] Bot active on node TW-Taipei: {bot.user}")
+    print(f"[WayHost] Bot is online: {bot.user}")
 
 bot.run("YOUR_DISCORD_TOKEN")</code></pre>
                         <div class="pt-3 border-t border-slate-800 text-slate-400 flex items-center justify-between text-[11px]">
@@ -371,7 +397,7 @@ view-distance=10</code></pre>
             
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="text-2xl font-bold text-slate-900" data-i18n="feat_title">為什麼選擇 WayHost？</h2>
-                <p class="text-slate-600 text-sm mt-1" data-i18n="feat_subtitle">我們剔除複雜的訂閱條款，為開發者提供乾淨、透明的免費雲端體驗。</p>
+                <p class="text-slate-600 text-sm mt-1" data-i18n="feat_subtitle">簡潔透明的服務條款，沒有複雜的訂閱方案，為您提供安心的免費雲端體驗。</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -380,7 +406,7 @@ view-distance=10</code></pre>
                     <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-900 text-sm font-bold mb-4">
                         <i class="fa-solid fa-wallet"></i>
                     </div>
-                    <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="feat_1_title">真正 100% 免費</h3>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="feat_1_title">完全免費，透明無隱藏費用</h3>
                     <p class="text-xs text-slate-600 leading-relaxed" data-i18n="feat_1_desc">
                         無需信用卡，沒有隱藏試用期或自動扣款。為個人專案、學生與社群玩家提供無負擔的主機。
                     </p>
@@ -390,9 +416,9 @@ view-distance=10</code></pre>
                     <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-900 text-sm font-bold mb-4">
                         <i class="fa-solid fa-gauge-high"></i>
                     </div>
-                    <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="feat_2_title">翼龍控制面板 (Pterodactyl)</h3>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="feat_2_title">Pterodactyl 控制面板</h3>
                     <p class="text-xs text-slate-600 leading-relaxed" data-i18n="feat_2_desc">
-                        使用業界權威控制台。即時監控 CPU 與 RAM 資源使用率，輕鬆存取主機主控台與日誌。
+                        採用業界廣泛使用的 Pterodactyl 面板，即時監控 CPU 與記憶體使用率，並提供主控台與日誌存取。
                     </p>
                 </div>
 
@@ -435,7 +461,7 @@ view-distance=10</code></pre>
                         <span class="text-xs font-mono text-slate-400" data-i18n="faq_2_badge">規章條款</span>
                     </summary>
                     <p class="mt-3 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        <span data-i18n="faq_2_a">請查看服務條款</span> <a href="https://wayne227304.qzz.io/" target="_blank" class="text-indigo-600 hover:underline">https://wayne227304.qzz.io/</a>
+                        <span data-i18n="faq_2_a">請查看服務條款</span> <a href="https://terms.wayhost.cc.cd/" target="_blank" class="text-indigo-600 hover:underline">https://terms.wayhost.cc.cd/</a>
                     </p>
                 </details>
 
@@ -461,14 +487,14 @@ view-distance=10</code></pre>
                 <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-indigo-400 mx-auto mb-4">
                     <i class="fa-brands fa-discord text-lg"></i>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3" data-i18n="cta_title">準備好開啟您的伺服器了嗎？</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3" data-i18n="cta_title">立即開始使用 WayHost</h2>
                 <p class="text-slate-400 text-xs sm:text-sm max-w-lg mx-auto mb-6 leading-relaxed" data-i18n="cta_desc">
-                    加入 WayHost 官方 Discord 社群，立即領取 100% 完全免費的雲端託管資源。
+                    加入 WayHost 官方 Discord 社群，即可建立您的免費伺服器，開始部署應用程式。
                 </p>
                 <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-slate-900 font-bold text-xs sm:text-sm hover:bg-slate-100 transition-all shadow-sm active:scale-95">
                     <i class="fa-brands fa-discord text-indigo-600"></i>
-                    <span data-i18n="cta_btn">立即加入 Discord 開服</span>
+                    <span data-i18n="cta_btn">加入 Discord 建立伺服器</span>
                 </a>
             </div>
         </div>
@@ -479,10 +505,13 @@ view-distance=10</code></pre>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
                 <span class="font-bold text-slate-800 font-sans">WayHost</span>
-                <span>© <span id="year"></span> Free Hosting Service. All rights reserved.</span>
+                <span>© <span id="year"></span> WayHost 免費雲端託管服務</span>
             </div>
             <div class="flex items-center gap-4">
-                <a href="#nodes" class="hover:text-slate-800 transition-colors">Nodes (US/TW/MY)</a>
+                <a href="https://panel.wayhost.cc.cd" target="_blank" class="hover:text-slate-800 transition-colors">控制面板</a>
+                <a href="https://status.wayhost.cc.cd" target="_blank" class="hover:text-slate-800 transition-colors">服務狀態</a>
+                <a href="https://docs.wayhost.cc.cd" target="_blank" class="hover:text-slate-800 transition-colors">教學文檔</a>
+                <a href="https://terms.wayhost.cc.cd" target="_blank" class="hover:text-slate-800 transition-colors">服務條款</a>
                 <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" class="text-indigo-600 hover:underline font-semibold">Discord Server</a>
             </div>
         </div>
@@ -511,7 +540,7 @@ view-distance=10</code></pre>
         // Translation Dictionary
         const translations = {
             'zh-TW': {
-                page_title: 'WayHost | 100% 全免費託管',
+                page_title: 'WayHost｜免費雲端託管服務',
                 top_banner_text: '無需信用卡，永久免費使用',
                 top_banner_cta: '加入 Discord 開服 →',
                 nav_nodes: '服務狀態',
@@ -522,11 +551,12 @@ view-distance=10</code></pre>
                 nav_create: '立即建立伺服器',
                 hero_status: '系統正常運作',
                 hero_status_issue: '部分服務異常',
-                hero_title_1: '完全免費且24小時運行的託管',
-                hero_title_2: '只是節點穩定性...',
-                hero_desc: '專為開發者與玩家打造的託管平台。輕鬆部署 Python 、Node.js 服務、Java 應用與 Minecraft 伺服器，享多國節點',
-                hero_btn_discord: '加入 Discord 免費領取主機',
+                hero_title_1: '穩定可靠的免費雲端託管',
+                hero_title_2: '全天候運行，值得信賴',
+                hero_desc: 'WayHost 為開發者、學生與社群提供完全免費的託管服務。支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時不間斷運行。',
+                hero_btn_discord: '加入 Discord 建立伺服器',
                 hero_btn_nodes: '查看即時服務狀態',
+                stat_nodes: '服務節點', stat_regions: '國家 / 地區', stat_uptime: '全天候運行', stat_price: '完全免費',
                 nodes_title: '服務狀態',
                 nodes_subtitle: '節點：美國 ×2、台灣 ×1、馬來西亞 ×1。以下為各項服務的即時狀態，由 Upptime 監控',
                 nodes_refresh: '每 5 分鐘即時檢查',
@@ -546,7 +576,7 @@ view-distance=10</code></pre>
                 status_pending: '檢查中',
                 status_maint: '維護中',
                 status_checking: '載入中…',
-                hw_ram: 'DDR3 . DDR4 快速記憶體',
+                hw_ram: 'DDR3 / DDR4 記憶體',
                 hw_ssd: 'NVMe 高速固態硬碟',
                 nodes_apply: '申請開服配額 →',
                 runtimes_title: '完整支援熱門開發環境',
@@ -561,11 +591,11 @@ view-distance=10</code></pre>
                 code_mc_sftp: '檔案管理：提供 SFTP 傳輸權限與模組安裝',
                 code_status: '狀態：24/7 背景運作',
                 feat_title: '為什麼選擇 WayHost？',
-                feat_subtitle: '我們剔除複雜的訂閱條款，為開發者提供乾淨、透明的免費雲端體驗。',
-                feat_1_title: '真正 100% 免費',
+                feat_subtitle: '簡潔透明的服務條款，沒有複雜的訂閱方案，為您提供安心的免費雲端體驗。',
+                feat_1_title: '完全免費，透明無隱藏費用',
                 feat_1_desc: '無需信用卡，沒有隱藏試用期或自動扣款。為個人專案、學生與社群玩家提供無負擔的主機。',
-                feat_2_title: '翼龍控制面板 (Pterodactyl)',
-                feat_2_desc: '使用業界權威控制台。即時監控 CPU 與 RAM 資源使用率，輕鬆存取主機主控台與日誌。',
+                feat_2_title: 'Pterodactyl 控制面板',
+                feat_2_desc: '採用業界廣泛使用的 Pterodactyl 面板，即時監控 CPU 與記憶體使用率，並提供主控台與日誌存取。',
                 feat_3_title: 'Discord 技術支援社群',
                 feat_3_desc: '遇到架設瓶頸？我們的社群擁有活躍的管理員與開發者夥伴，能夠隨時在 Discord 提供技術協助。',
                 faq_title: '常見問題解答',
@@ -576,12 +606,12 @@ view-distance=10</code></pre>
                 faq_2_a: '請查看服務條款',
                 faq_3_q: '我可以上傳模組或安裝特定的 Pip / NPM 套件嗎？',
                 faq_3_a: '可以！您可以自由安裝第三方 Python / Node.js 庫，或是上傳 Minecraft 插件與 Mod 檔案。',
-                cta_title: '準備好開啟您的伺服器了嗎？',
-                cta_desc: '加入 WayHost 官方 Discord 社群，立即領取 100% 完全免費的雲端託管資源。',
-                cta_btn: '立即加入 Discord 開服'
+                cta_title: '立即開始使用 WayHost',
+                cta_desc: '加入 WayHost 官方 Discord 社群，即可建立您的免費伺服器，開始部署應用程式。',
+                cta_btn: '加入 Discord 建立伺服器'
             },
             'zh-CN': {
-                page_title: 'WayHost | 100% 全免费托管',
+                page_title: 'WayHost｜免费云端托管服务',
                 top_banner_text: '无需信用卡，永久免费使用',
                 top_banner_cta: '加入 Discord 开服 →',
                 nav_nodes: '服务状态',
@@ -592,11 +622,12 @@ view-distance=10</code></pre>
                 nav_create: '立即创建服务器',
                 hero_status: '系统正常运行',
                 hero_status_issue: '部分节点异常',
-                hero_title_1: '完全免费且24小时运行的托管',
-                hero_title_2: '只是节点稳定性...',
-                hero_desc: '专为开发者与玩家打造的托管平台。轻松部署 Python 、Node.js 服务、Java 应用与 Minecraft 服务器，享多国节点',
-                hero_btn_discord: '加入 Discord 免费领取主机',
+                hero_title_1: '稳定可靠的免费云端托管',
+                hero_title_2: '全天候运行，值得信赖',
+                hero_desc: 'WayHost 为开发者、学生与社区提供完全免费的托管服务。支持 Python、Node.js、Java 应用程序与 Minecraft 服务器，节点遍布美国、台湾与马来西亚，24 小时不间断运行。',
+                hero_btn_discord: '加入 Discord 创建服务器',
                 hero_btn_nodes: '查看实时服务状态',
+                stat_nodes: '服务节点', stat_regions: '国家 / 地区', stat_uptime: '全天候运行', stat_price: '完全免费',
                 nodes_title: '服务状态',
                 nodes_subtitle: '节点：美国 ×2、台湾 ×1、马来西亚 ×1。以下为各项服务的实时状态，由 Upptime 监控',
                 nodes_refresh: '每 5 分钟实时检查',
@@ -651,7 +682,7 @@ view-distance=10</code></pre>
                 cta_btn: '立即加入 Discord 开服'
             },
             'en': {
-                page_title: 'WayHost | 100% Free Hosting',
+                page_title: 'WayHost | Free Cloud Hosting Service',
                 top_banner_text: 'No credit card required, free forever',
                 top_banner_cta: 'Join Discord to Deploy →',
                 nav_nodes: 'Status',
@@ -662,11 +693,12 @@ view-distance=10</code></pre>
                 nav_create: 'Create Server',
                 hero_status: 'All Systems Operational',
                 hero_status_issue: 'Some Services Degraded',
-                hero_title_1: '100% Free 24/7 Cloud Hosting',
-                hero_title_2: 'Well, about node stability...',
-                hero_desc: 'Built for developers and gamers. Easily deploy Python, Node.js, Java apps, and Minecraft servers across global nodes.',
-                hero_btn_discord: 'Join Discord for Free Host',
+                hero_title_1: 'Reliable Free Cloud Hosting',
+                hero_title_2: 'Running Around the Clock',
+                hero_desc: 'WayHost provides completely free hosting for developers, students, and communities. Deploy Python, Node.js, and Java applications or Minecraft servers on nodes across the United States, Taiwan, and Malaysia, running 24 hours a day.',
+                hero_btn_discord: 'Join Discord to Create a Server',
                 hero_btn_nodes: 'View Live Service Status',
+                stat_nodes: 'Service Nodes', stat_regions: 'Countries / Regions', stat_uptime: 'Always Online', stat_price: 'Completely Free',
                 nodes_title: 'Service Status',
                 nodes_subtitle: 'Nodes: US ×2, Taiwan ×1, Malaysia ×1. Live status of each service, monitored by Upptime',
                 nodes_refresh: 'Live checks every 5 minutes',
