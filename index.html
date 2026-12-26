@@ -9,276 +9,259 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050b18; --bg2:#081226; --panel:rgba(255,255,255,.04); --panel2:rgba(255,255,255,.06);
-  --line:rgba(148,184,255,.14); --line2:rgba(148,184,255,.24);
-  --text:#eef4ff; --muted:#9db1d1; --faint:#64769a;
-  --blue:#3b82f6; --cyan:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#f87171;
-  --grad:linear-gradient(92deg,#60a5fa,#22d3ee);
-  --radius:18px;
+  --ink:#1d1d1f; --gray:#6e6e73; --faint:#86868b; --bg:#fbfbfd; --tile:#f5f5f7;
+  --blue:#0066cc; --blue-h:#0077ed; --line:#d2d2d7; --green:#248a3d; --amber:#b25000; --red:#d70015;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans TC',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65;overflow-x:hidden}
-::selection{background:#2563eb;color:#fff}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue','Noto Sans TC',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+::selection{background:#b3d7ff}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+.wide{max-width:1200px;margin:0 auto;padding:0 22px}
 
-/* ---------- background ---------- */
-.bg-fx{position:fixed;inset:0;z-index:-1;background:
-  radial-gradient(ellipse 70% 45% at 50% -5%,rgba(37,99,235,.28),transparent 65%),
-  radial-gradient(ellipse 45% 35% at 88% 30%,rgba(34,211,238,.10),transparent 65%),
-  radial-gradient(ellipse 45% 35% at 8% 65%,rgba(99,102,241,.10),transparent 65%),
-  var(--bg)}
-.bg-fx::after{content:'';position:absolute;inset:0;background:
-  linear-gradient(rgba(148,184,255,.045) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(148,184,255,.045) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
-          mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-/* ---------- top bar / nav ---------- */
-.topbar{border-bottom:1px solid var(--line);background:rgba(5,11,24,.72);backdrop-filter:blur(10px);font-size:12.5px;color:var(--muted)}
-.topbar .wrap{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
-.topbar .badge{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--green);border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);padding:1px 8px;border-radius:999px}
-.topbar a{color:#fff;font-weight:600}
-.topbar a:hover{color:var(--cyan)}
-header{position:sticky;top:0;z-index:50;background:rgba(5,11,24,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.01em}
-.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#04101f;font-size:15px;box-shadow:0 6px 20px rgba(59,130,246,.45)}
-.logo span em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--muted)}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:48px;max-width:1024px;margin:0 auto;padding:0 22px;font-size:12px;color:rgba(0,0,0,.8)}
+.logo{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.nav-links{display:flex;gap:34px}
 .nav-links a{transition:color .2s}
-.nav-links a:hover{color:#fff}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.lang{position:relative}
-.lang i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--faint);pointer-events:none}
-.lang select{appearance:none;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:12.5px;font-weight:600;padding:8px 26px 8px 28px;border-radius:10px;cursor:pointer;outline:none;font-family:inherit}
-.lang select option{background:#0a1730;color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:14px;padding:11px 22px;border-radius:12px;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;cursor:pointer;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--grad);color:#04101f;box-shadow:0 8px 28px rgba(59,130,246,.4)}
-.btn-primary:hover{box-shadow:0 10px 36px rgba(34,211,238,.5);transform:translateY(-1px)}
-.btn-ghost{background:var(--panel);border-color:var(--line2);color:var(--text)}
-.btn-ghost:hover{background:var(--panel2);border-color:rgba(148,184,255,.45)}
-.btn-sm{padding:9px 16px;font-size:13px;border-radius:10px}
-.btn .fa-discord{color:#818cf8}
-.btn-primary .fa-discord{color:#04101f}
+.nav-links a:hover{color:#000}
+.nav-right{display:flex;align-items:center;gap:18px}
+.lang select{appearance:none;border:none;background:transparent;font-size:12px;color:rgba(0,0,0,.8);cursor:pointer;outline:none;font-family:inherit;padding-right:2px}
+.nav-cta{background:var(--blue);color:#fff!important;padding:5px 13px;border-radius:980px;font-size:12px;transition:background .2s}
+.nav-cta:hover{background:var(--blue-h)}
+.ribbon{background:var(--tile);text-align:center;font-size:13px;color:var(--ink);padding:13px 22px}
+.ribbon a{color:var(--blue)}
+.ribbon a:hover{text-decoration:underline}
 
-/* ---------- hero ---------- */
-.hero{text-align:center;padding:96px 0 72px}
-.status-pill{display:inline-flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:7px 16px;font-size:12.5px;color:var(--muted);margin-bottom:34px}
-.dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex:none}
-.dot.up{background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.18);animation:pulse 2.2s infinite}
-.dot.warn{background:var(--amber);box-shadow:0 0 0 4px rgba(251,191,36,.18)}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.22)}50%{box-shadow:0 0 0 6px rgba(52,211,153,.06)}}
-.status-pill .sep{color:var(--faint)}
-.status-pill .nodes{font-family:'JetBrains Mono',monospace;color:var(--text);font-weight:600;font-size:12px}
-h1{font-size:clamp(40px,6.4vw,72px);font-weight:900;line-height:1.16;letter-spacing:-.015em}
-h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:680px;margin:26px auto 0;color:var(--muted);font-size:16.5px}
-.hero-btns{display:flex;gap:14px;justify-content:center;margin-top:40px;flex-wrap:wrap}
-.hero-btns .btn{padding:14px 30px;font-size:15px;border-radius:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:820px;margin:64px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(8px);overflow:hidden}
-.stat{padding:26px 10px}
-.stat+.stat{border-left:1px solid var(--line)}
-.stat-num{font-size:30px;font-weight:800;letter-spacing:-.01em}
-.stat-num em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat-label{font-size:12.5px;color:var(--faint);margin-top:3px}
+/* hero */
+.hero{text-align:center;padding:84px 22px 0}
+.eyebrow{font-size:21px;font-weight:700;color:#f56300;letter-spacing:.01em}
+.hero h1{font-size:clamp(44px,7.5vw,84px);font-weight:700;letter-spacing:-.022em;line-height:1.07;margin-top:6px}
+.hero h1 .sub{display:block;color:var(--gray)}
+.hero .lede{font-size:clamp(19px,2.6vw,27px);font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--ink);max-width:760px;margin:26px auto 0}
+.hero .lede span{color:var(--gray)}
+.hero-links{margin-top:20px;font-size:19px;display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
+.hero-links a{color:var(--blue)}
+.hero-links a:hover{text-decoration:underline}
+.hero-links i{font-size:13px;margin-left:5px}
+.status-line{margin-top:26px;display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--gray)}
+.dot{width:9px;height:9px;border-radius:50%;background:#c7c7cc;flex:none}
+.dot.up{background:#30d158}
+.dot.warn{background:#ff9f0a}
+.status-line .nodes{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--faint)}
 
-/* ---------- sections ---------- */
-section{padding:88px 0}
-.sec-head{max-width:640px;margin-bottom:44px}
-.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.sec-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
-.sec-label::before{content:'';width:26px;height:2px;background:var(--grad);border-radius:2px}
-.sec-head.center .sec-label::after{content:'';width:26px;height:2px;background:var(--grad);border-radius:2px}
-h2{font-size:clamp(27px,3.6vw,38px);font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.sec-sub{color:var(--muted);font-size:15px;margin-top:12px}
+/* film */
+.film{max-width:1200px;margin:56px auto 0;padding:0 22px}
+.film-frame{position:relative;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.28)}
+.film-frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.film-btn{position:absolute;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(210,210,215,.65);backdrop-filter:blur(8px);color:#1d1d1f;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.film-btn:hover{background:rgba(210,210,215,.9)}
+.film-cap{text-align:center;color:var(--faint);font-size:13px;margin-top:18px}
 
-/* ---------- status panel ---------- */
-.panel{border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
-.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.panel-bar .dots{display:flex;gap:7px}
-.panel-bar .dots span{width:11px;height:11px;border-radius:50%}
-.panel-bar .title{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.live .dot{width:7px;height:7px}
+/* big statement / dark */
+.dark{background:#000;color:#f5f5f7;margin-top:110px}
+.dark .inner{padding:120px 22px;text-align:center}
+.dark h2{font-size:clamp(40px,6.5vw,76px);font-weight:700;letter-spacing:-.022em;line-height:1.1}
+.dark h2 .dim{color:#86868b}
+.dark p{color:#a1a1a6;font-size:clamp(17px,2.2vw,23px);font-weight:600;max-width:720px;margin:28px auto 0;line-height:1.45}
+.big-stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1024px;margin:76px auto 0;gap:20px}
+.big-stat .n{font-size:clamp(44px,6vw,72px);font-weight:700;letter-spacing:-.02em;line-height:1}
+.big-stat .l{color:#86868b;font-size:15px;font-weight:600;margin-top:10px}
+.node-lines{margin-top:84px;font-size:clamp(26px,4.4vw,48px);font-weight:700;letter-spacing:-.015em;line-height:1.55}
+.node-lines .dim{color:#86868b}
+
+/* sections */
+section{padding:110px 0 0}
+.sec-head{text-align:center;max-width:780px;margin:0 auto 54px;padding:0 22px}
+.sec-head h2{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
+.sec-head p{color:var(--gray);font-size:clamp(17px,2.2vw,22px);font-weight:600;margin-top:18px;line-height:1.45}
+
+/* status card */
+.card{background:#fff;border-radius:28px;box-shadow:0 12px 44px rgba(0,0,0,.08);overflow:hidden}
+.card-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 32px;border-bottom:1px solid #e8e8ed;flex-wrap:wrap}
+.card-bar .t{font-weight:700;font-size:17px;display:flex;align-items:center;gap:11px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--gray)}
 .table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
-thead th{white-space:nowrap;text-align:left;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:15px 24px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:700px}
+thead th{text-align:left;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--faint);padding:16px 32px 10px}
 thead th:last-child,tbody td:last-child{text-align:right}
-tbody td{padding:16px 24px;border-bottom:1px solid rgba(148,184,255,.07);vertical-align:middle}
-tbody tr{transition:background .15s}
-tbody tr:hover{background:rgba(96,165,250,.05)}
-tbody tr:last-child td{border-bottom:none}
-.svc{display:flex;align-items:center;gap:13px;font-weight:600;white-space:nowrap}
-.svc img{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.08);padding:2px}
-.host{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:3px 10px;border-radius:8px;transition:.2s}
-.host:hover{color:var(--cyan);border-color:rgba(34,211,238,.4)}
-.num{font-family:'JetBrains Mono',monospace;font-weight:600;white-space:nowrap}
-.num.dim{color:var(--muted);font-weight:500}
-.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid}
-.pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
-.pill.up{color:var(--green);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
-.pill.down{color:var(--red);border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
-.pill.degraded{color:var(--amber);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
-.pill.unknown{color:var(--muted);border-color:var(--line2);background:var(--panel)}
-.panel-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);flex-wrap:wrap}
-.panel-foot .specs{display:flex;gap:22px;flex-wrap:wrap}
-.panel-foot i{color:var(--cyan);margin-right:7px}
-.panel-foot a{color:var(--text);font-weight:600}
-.panel-foot a:hover{color:var(--cyan)}
-.empty{text-align:center;color:var(--faint);padding:36px 24px}
-.empty a{color:var(--cyan);font-weight:600}
+tbody td{padding:19px 32px;border-top:1px solid #f0f0f3;font-size:15.5px;vertical-align:middle}
+.svc{display:flex;align-items:center;gap:14px;font-weight:600;white-space:nowrap}
+.svc img{width:24px;height:24px;border-radius:6px}
+.host{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--gray)}
+.host:hover{color:var(--blue)}
+.num{font-family:'JetBrains Mono',monospace;font-size:14.5px;white-space:nowrap}
+.num.dim{color:var(--gray)}
+.pill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13.5px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.up{color:var(--green)} .pill.down{color:var(--red)} .pill.degraded{color:var(--amber)} .pill.unknown{color:var(--faint)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 32px;border-top:1px solid #e8e8ed;font-size:13.5px;color:var(--faint);flex-wrap:wrap}
+.card-foot .specs{display:flex;gap:26px;flex-wrap:wrap}
+.card-foot a{color:var(--blue);font-weight:600}
+.card-foot a:hover{text-decoration:underline}
+.empty{text-align:center;color:var(--faint);padding:44px 22px}
+.empty a{color:var(--blue);font-weight:600}
 
-/* ---------- runtimes ---------- */
-.runtime-grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
-.runtime-btn{width:100%;text-align:left;display:flex;align-items:center;gap:15px;padding:18px 20px;margin-bottom:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-family:inherit;transition:.2s}
-.runtime-btn:hover{border-color:var(--line2);color:var(--text)}
-.runtime-btn.active{border-color:rgba(96,165,250,.55);background:linear-gradient(120deg,rgba(59,130,246,.16),rgba(34,211,238,.07));color:var(--text);box-shadow:0 12px 34px rgba(37,99,235,.18)}
-.runtime-btn .ric{width:44px;height:44px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
-.runtime-btn b{display:block;font-size:15px}
-.runtime-btn small{font-size:12px;color:var(--faint)}
-.runtime-btn .arrow{margin-left:auto;color:var(--faint);font-size:12px}
-.runtime-btn.active .arrow{color:var(--cyan)}
-.code-panel{border:1px solid var(--line2);border-radius:20px;background:#060f22;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
-.code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 22px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
-.code-head b{color:var(--text);display:flex;align-items:center;gap:10px;font-weight:600}
-.code-panel pre{padding:24px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.75;color:#c7d7f5;overflow-x:auto}
-.code-foot{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);flex-wrap:wrap}
-.code-foot .ok{color:var(--green);font-weight:600}
+/* runtimes */
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:36px;padding:0 22px}
+.tab{border:none;background:var(--tile);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;padding:11px 24px;border-radius:980px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:9px}
+.tab:hover{background:#e8e8ed}
+.tab.active{background:var(--ink);color:#fff}
+.code-card{background:#1d1d1f;border-radius:28px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.22);text-align:left}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 32px;border-bottom:1px solid rgba(255,255,255,.12);color:#f5f5f7;font-size:14px}
+.code-head b{display:flex;align-items:center;gap:11px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500}
+.code-head span{color:#86868b;font-size:13px}
+.code-card pre{padding:30px 32px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.8;color:#e8e8ed;overflow-x:auto}
+.code-foot{display:flex;justify-content:space-between;gap:12px;padding:18px 32px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#86868b;flex-wrap:wrap}
+.code-foot .ok{color:#30d158;font-weight:600}
 .hidden{display:none!important}
+.rt-note{text-align:center;color:var(--faint);font-size:14px;margin-top:22px}
 
-/* ---------- features ---------- */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.feat{border:1px solid var(--line);border-radius:20px;padding:32px 28px;background:var(--panel);transition:.25s;position:relative;overflow:hidden}
-.feat::before{content:'';position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(96,165,250,.6),transparent);opacity:0;transition:.25s}
-.feat:hover{transform:translateY(-4px);border-color:var(--line2);background:var(--panel2)}
-.feat:hover::before{opacity:1}
-.feat .fic{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(34,211,238,.12));border:1px solid rgba(96,165,250,.35);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--cyan);margin-bottom:20px}
-.feat h3{font-size:17px;font-weight:700;margin-bottom:10px}
-.feat p{font-size:14px;color:var(--muted)}
+/* bento features */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:var(--tile);border-radius:28px;padding:44px 38px;min-height:340px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.tile:hover{transform:scale(1.015)}
+.tile .ic{font-size:34px;margin-bottom:auto}
+.tile h3{font-size:27px;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-top:44px}
+.tile p{color:var(--gray);font-size:16px;font-weight:500;margin-top:12px;line-height:1.55}
+.tile .big{font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:44px}
 
-/* ---------- faq ---------- */
-.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-details{border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:.2s}
-details[open]{border-color:var(--line2);background:var(--panel2)}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px;font-weight:600;font-size:15px}
+/* faq */
+.faq{max-width:820px;margin:0 auto;padding:0 22px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 4px;font-size:19px;font-weight:600;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-summary .chev{color:var(--faint);font-size:12px;transition:transform .25s;flex:none}
-details[open] summary .chev{transform:rotate(180deg);color:var(--cyan)}
-details .ans{padding:0 24px 22px;color:var(--muted);font-size:14px}
-details .ans a{color:var(--cyan);font-weight:600}
+summary .chev{color:var(--faint);font-size:14px;transition:transform .3s;flex:none}
+details[open] summary .chev{transform:rotate(180deg)}
+details .ans{padding:0 4px 28px;color:var(--gray);font-size:16px;line-height:1.65;max-width:700px}
+details .ans a{color:var(--blue)}
 details .ans a:hover{text-decoration:underline}
 
-/* ---------- cta / footer ---------- */
-.cta{border:1px solid rgba(96,165,250,.35);border-radius:26px;padding:64px 32px;text-align:center;position:relative;overflow:hidden;
-  background:radial-gradient(ellipse 65% 90% at 50% 0%,rgba(37,99,235,.32),transparent 70%),linear-gradient(180deg,#0a1a38,#071228)}
-.cta .cic{width:60px;height:60px;margin:0 auto 22px;border-radius:18px;background:rgba(129,140,248,.16);border:1px solid rgba(129,140,248,.4);display:flex;align-items:center;justify-content:center;font-size:27px;color:#a5b4fc}
-.cta h2{margin-bottom:14px}
-.cta p{color:var(--muted);max-width:520px;margin:0 auto 32px;font-size:15px}
-footer{border-top:1px solid var(--line);padding:44px 0 36px;margin-top:20px}
-.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.foot-brand p{color:var(--faint);font-size:13px;margin-top:12px;max-width:300px}
-.foot-links{display:flex;gap:56px;flex-wrap:wrap}
-.foot-col h4{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:15px}
-.foot-col a{display:block;font-size:14px;color:var(--muted);padding:4px 0;transition:color .2s}
-.foot-col a:hover{color:#fff}
-.copy{margin-top:38px;padding-top:22px;border-top:1px solid rgba(148,184,255,.08);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--faint)}
+/* cta */
+.cta{text-align:center;padding:130px 22px 120px}
+.cta h2{font-size:clamp(40px,6.5vw,72px);font-weight:700;letter-spacing:-.022em;line-height:1.1}
+.cta p{color:var(--gray);font-size:clamp(17px,2.2vw,22px);font-weight:600;margin:24px auto 0;max-width:640px;line-height:1.45}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-size:17px;font-weight:600;padding:15px 32px;border-radius:980px;margin-top:36px;transition:background .2s,transform .15s}
+.btn:hover{background:var(--blue-h)}
+.btn:active{transform:scale(.97)}
 
-@media(max-width:900px){
+/* footer */
+footer{background:var(--tile);font-size:12.5px;color:var(--gray)}
+.foot{max-width:1024px;margin:0 auto;padding:44px 22px 30px}
+.foot-note{padding-bottom:20px;border-bottom:1px solid var(--line);line-height:1.7;color:var(--faint)}
+.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:26px 0}
+.foot-col h4{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:11px}
+.foot-col a{display:block;padding:4px 0;color:var(--gray)}
+.foot-col a:hover{text-decoration:underline}
+.copy{padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint)}
+
+@media(max-width:860px){
   .nav-links{display:none}
-  .runtime-grid{grid-template-columns:1fr}
-  .feat-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){border-left:none}
-  .stat:nth-child(n+3){border-top:1px solid var(--line)}
-  section{padding:64px 0}
-  .hero{padding:64px 0 52px}
-  .nav-actions .btn-ghost{display:none}
-  thead th,tbody td{padding-left:16px;padding-right:16px}
-  .host{font-size:11px}
+  .big-stats{grid-template-columns:repeat(2,1fr);gap:44px 20px}
+  .bento{grid-template-columns:1fr}
+  .tile{min-height:0}
+  .foot-cols{grid-template-columns:repeat(2,1fr)}
+  thead th,tbody td{padding-left:20px;padding-right:20px}
+  .card-bar,.card-foot{padding-left:20px;padding-right:20px}
+  section{padding-top:80px}
+  .hero{padding-top:56px}
 }
 </style>
 </head>
 <body>
-<div class="bg-fx"></div>
-
-<div class="topbar">
-  <div class="wrap">
-    <span class="badge">100% FREE</span>
-    <span data-i18n="top_banner_text">無需信用卡，永久免費使用</span>
-    <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer" data-i18n="top_banner_cta">加入 Discord 建立伺服器 →</a>
-  </div>
-</div>
 
 <header>
-  <div class="wrap nav">
-    <a href="#" class="logo"><span class="logo-mark"><i class="fa-solid fa-server"></i></span><span>Way<em>Host</em></span></a>
+  <div class="nav">
+    <a href="#" class="logo">WayHost</a>
     <nav class="nav-links">
       <a href="#nodes" data-i18n="nav_nodes">服務狀態</a>
       <a href="#runtimes" data-i18n="nav_runtimes">支援環境</a>
       <a href="#features" data-i18n="nav_features">服務特色</a>
       <a href="#faq" data-i18n="nav_faq">常見問題</a>
+      <a href="https://docs.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">教學文檔</a>
+      <a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">控制面板</a>
     </nav>
-    <div class="nav-actions">
+    <div class="nav-right">
       <div class="lang">
-        <i class="fa-solid fa-globe"></i>
         <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
           <option value="zh-TW">繁體中文</option>
           <option value="zh-CN">简体中文</option>
           <option value="en">English</option>
         </select>
       </div>
-      <a class="btn btn-ghost btn-sm" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i><span data-i18n="nav_discord">Discord 社群</span></a>
-      <a class="btn btn-primary btn-sm" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><span data-i18n="nav_create">立即建立伺服器</span><i class="fa-solid fa-arrow-right" style="font-size:11px"></i></a>
+      <a class="nav-cta" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer" data-i18n="nav_create">立即建立伺服器</a>
     </div>
   </div>
 </header>
+<div class="ribbon"><span data-i18n="top_banner_text">無需信用卡，永久免費使用</span> <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><span data-i18n="top_banner_cta">加入 Discord 建立伺服器</span> &gt;</a></div>
 
 <main>
   <!-- HERO -->
-  <div class="hero wrap">
-    <div class="status-pill">
+  <div class="hero">
+    <div class="eyebrow reveal">WayHost</div>
+    <h1 class="reveal"><span data-i18n="hero_title_1">穩定可靠的免費雲端託管</span><span class="sub" data-i18n="hero_title_2">全天候運行，值得信賴</span></h1>
+    <p class="lede reveal"><span data-i18n="hero_desc">WayHost 為開發者、學生與社群提供完全免費的託管服務。支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時不間斷運行。</span></p>
+    <div class="hero-links reveal">
+      <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><span data-i18n="hero_btn_discord">加入 Discord 建立伺服器</span><i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#nodes"><span data-i18n="hero_btn_nodes">查看即時服務狀態</span><i class="fa-solid fa-chevron-right"></i></a>
+    </div>
+    <div class="reveal"><span class="status-line">
       <span id="hero-status-dot" class="dot"></span>
       <span id="hero-status-text" data-i18n="status_checking">載入中…</span>
-      <span class="sep">|</span>
       <span class="nodes">US ×2 · Taiwan ×1 · Malaysia ×1</span>
+    </span></div>
+  </div>
+
+  <!-- FILM -->
+  <div class="film reveal">
+    <div class="film-frame">
+      <video id="promo" src="promo.mp4" poster="promo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button class="film-btn" id="film-btn" aria-label="Play / Pause"><i class="fa-solid fa-pause"></i></button>
     </div>
-    <h1><span data-i18n="hero_title_1">穩定可靠的免費雲端託管</span><br><span class="grad" data-i18n="hero_title_2">全天候運行，值得信賴</span></h1>
-    <p data-i18n="hero_desc">WayHost 為開發者、學生與社群提供完全免費的託管服務。支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時不間斷運行。</p>
-    <div class="hero-btns">
-      <a class="btn btn-primary" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i><span data-i18n="hero_btn_discord">加入 Discord 建立伺服器</span></a>
-      <a class="btn btn-ghost" href="#nodes"><i class="fa-solid fa-chart-line" style="color:var(--cyan)"></i><span data-i18n="hero_btn_nodes">查看即時服務狀態</span></a>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="stat-num"><em>4</em></div><div class="stat-label" data-i18n="stat_nodes">服務節點</div></div>
-      <div class="stat"><div class="stat-num"><em>3</em></div><div class="stat-label" data-i18n="stat_regions">國家 / 地區</div></div>
-      <div class="stat"><div class="stat-num"><em>24/7</em></div><div class="stat-label" data-i18n="stat_uptime">全天候運行</div></div>
-      <div class="stat"><div class="stat-num"><em>$0</em></div><div class="stat-label" data-i18n="stat_price">完全免費</div></div>
+    <p class="film-cap">WayHost 介紹影片</p>
+  </div>
+
+  <!-- DARK STATEMENT -->
+  <div class="dark">
+    <div class="inner wrap">
+      <h2 class="reveal">完全免費。<span class="dim">無需信用卡。</span><br>24/7 全天運行。</h2>
+      <p class="reveal">沒有隱藏試用期，不會自動扣款。一個面板，全部搞定。</p>
+      <div class="big-stats reveal">
+        <div class="big-stat"><div class="n">4</div><div class="l" data-i18n="stat_nodes">服務節點</div></div>
+        <div class="big-stat"><div class="n">3</div><div class="l" data-i18n="stat_regions">國家 / 地區</div></div>
+        <div class="big-stat"><div class="n">24/7</div><div class="l" data-i18n="stat_uptime">全天候運行</div></div>
+        <div class="big-stat"><div class="n">$0</div><div class="l" data-i18n="stat_price">完全免費</div></div>
+      </div>
+      <div class="node-lines reveal">
+        美國 <span class="dim">×2</span><br>
+        台灣 <span class="dim">×1</span><br>
+        馬來西亞 <span class="dim">×1</span>
+      </div>
     </div>
   </div>
 
   <!-- STATUS -->
-  <section id="nodes" style="padding-top:24px">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-label">Status</div>
-        <h2 data-i18n="nodes_title">服務狀態</h2>
-        <p class="sec-sub" data-i18n="nodes_subtitle">節點：美國 ×2、台灣 ×1、馬來西亞 ×1。以下為各項服務的即時狀態，由 Upptime 監控</p>
-      </div>
-      <div class="panel">
-        <div class="panel-bar">
-          <div style="display:flex;align-items:center;gap:16px">
-            <div class="dots"><span style="background:#f87171"></span><span style="background:#fbbf24"></span><span style="background:#34d399"></span></div>
-            <span class="title">status.wayhost.cc.cd</span>
-          </div>
-          <span class="live"><span class="dot up"></span><span data-i18n="nodes_refresh">每 5 分鐘即時檢查</span></span>
+  <section id="nodes">
+    <div class="sec-head reveal">
+      <h2 data-i18n="nodes_title">服務狀態</h2>
+      <p data-i18n="nodes_subtitle">節點：美國 ×2、台灣 ×1、馬來西亞 ×1。以下為各項服務的即時狀態，由 Upptime 監控</p>
+    </div>
+    <div class="wide reveal">
+      <div class="card">
+        <div class="card-bar">
+          <span class="t"><span class="dot up"></span>status.wayhost.cc.cd</span>
+          <span class="live"><span data-i18n="nodes_refresh">每 5 分鐘即時檢查</span></span>
         </div>
         <div class="table-scroll">
           <table>
@@ -292,13 +275,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;margin-top:20px}
             <tbody id="nodes-body"></tbody>
           </table>
         </div>
-        <div class="panel-foot">
+        <div class="card-foot">
           <div class="specs">
-            <span><i class="fa-solid fa-memory"></i><span data-i18n="hw_ram">DDR3 / DDR4 記憶體</span></span>
-            <span><i class="fa-solid fa-hard-drive"></i><span data-i18n="hw_ssd">NVMe 高速固態硬碟</span></span>
-            <span><i class="fa-solid fa-shield-halved"></i>DDoS Protection</span>
+            <span data-i18n="hw_ram">DDR3 / DDR4 記憶體</span>
+            <span data-i18n="hw_ssd">NVMe 高速固態硬碟</span>
+            <span>DDoS Protection</span>
           </div>
-          <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer" data-i18n="nodes_apply">申請開服配額 →</a>
+          <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><span data-i18n="nodes_apply">申請開服配額</span> &gt;</a>
         </div>
       </div>
     </div>
@@ -306,39 +289,21 @@ footer{border-top:1px solid var(--line);padding:44px 0 36px;margin-top:20px}
 
   <!-- RUNTIMES -->
   <section id="runtimes">
-    <div class="wrap">
-      <div class="sec-head center">
-        <div class="sec-label">Runtimes</div>
-        <h2 data-i18n="runtimes_title">完整支援熱門開發環境</h2>
-        <p class="sec-sub" data-i18n="runtimes_subtitle">開箱即用的開源 Console 面板，上傳檔案即可快速開服或發布程式</p>
-      </div>
-      <div class="runtime-grid">
-        <div>
-          <button id="btn-python" class="runtime-btn active" onclick="switchRuntime('python')">
-            <span class="ric"><i class="fa-brands fa-python" style="color:#facc15"></i></span>
-            <span><b data-i18n="rt_python">Python 託管</b><small>discord.py · Flask · FastAPI</small></span>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-          <button id="btn-node" class="runtime-btn" onclick="switchRuntime('node')">
-            <span class="ric"><i class="fa-brands fa-node-js" style="color:#4ade80"></i></span>
-            <span><b data-i18n="rt_node">Node.js 託管</b><small>discord.js · Express · NestJS</small></span>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-          <button id="btn-java" class="runtime-btn" onclick="switchRuntime('java')">
-            <span class="ric"><i class="fa-brands fa-java" style="color:#f87171"></i></span>
-            <span><b data-i18n="rt_java">Java 託管</b><small>JDK 8 / 17 / 21</small></span>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-          <button id="btn-mc" class="runtime-btn" onclick="switchRuntime('mc')">
-            <span class="ric"><i class="fa-solid fa-cube" style="color:#4ade80"></i></span>
-            <span><b data-i18n="rt_mc">Minecraft 伺服器</b><small>Paper · Spigot · Forge · Fabric</small></span>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-          </button>
-        </div>
-        <div class="code-panel">
-          <div id="content-python" class="runtime-content">
-            <div class="code-head"><b><i class="fa-brands fa-python" style="color:#facc15"></i>python-starter/bot.py</b><span>Free Tier</span></div>
-            <pre><code>import discord
+    <div class="sec-head reveal">
+      <h2 data-i18n="runtimes_title">完整支援熱門開發環境</h2>
+      <p data-i18n="runtimes_subtitle">開箱即用的開源 Console 面板，上傳檔案即可快速開服或發布程式</p>
+    </div>
+    <div class="tabs reveal">
+      <button id="btn-python" class="tab active" onclick="switchRuntime('python')"><i class="fa-brands fa-python"></i><span data-i18n="rt_python">Python 託管</span></button>
+      <button id="btn-node" class="tab" onclick="switchRuntime('node')"><i class="fa-brands fa-node-js"></i><span data-i18n="rt_node">Node.js 託管</span></button>
+      <button id="btn-java" class="tab" onclick="switchRuntime('java')"><i class="fa-brands fa-java"></i><span data-i18n="rt_java">Java 託管</span></button>
+      <button id="btn-mc" class="tab" onclick="switchRuntime('mc')"><i class="fa-solid fa-cube"></i><span data-i18n="rt_mc">Minecraft 伺服器</span></button>
+    </div>
+    <div class="wrap reveal">
+      <div class="code-card">
+        <div id="content-python" class="runtime-content">
+          <div class="code-head"><b><i class="fa-brands fa-python" style="color:#facc15"></i>python-starter/bot.py</b><span>discord.py · Flask · FastAPI</span></div>
+          <pre><code>import discord
 from discord.ext import commands
 
 # WayHost Free Python Bot Starter
@@ -350,11 +315,11 @@ async def on_ready():
     print(f"[WayHost] Bot is online: {bot.user}")
 
 bot.run("YOUR_DISCORD_TOKEN")</code></pre>
-            <div class="code-foot"><span data-i18n="code_py_pkg">包管理：支援 requirements.txt 自動安裝</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
-          </div>
-          <div id="content-node" class="runtime-content hidden">
-            <div class="code-head"><b><i class="fa-brands fa-node-js" style="color:#4ade80"></i>node-starter/index.js</b><span>Node.js v20.x LTS</span></div>
-            <pre><code>const { Client, GatewayIntentBits } = require('discord.js');
+          <div class="code-foot"><span data-i18n="code_py_pkg">包管理：支援 requirements.txt 自動安裝</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
+        </div>
+        <div id="content-node" class="runtime-content hidden">
+          <div class="code-head"><b><i class="fa-brands fa-node-js" style="color:#4ade80"></i>node-starter/index.js</b><span>discord.js · Express · NestJS</span></div>
+          <pre><code>const { Client, GatewayIntentBits } = require('discord.js');
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
 client.once('ready', () =&gt; {
@@ -362,54 +327,54 @@ client.once('ready', () =&gt; {
 });
 
 client.login(process.env.DISCORD_TOKEN);</code></pre>
-            <div class="code-foot"><span data-i18n="code_node_pkg">包管理：支援 npm / yarn / pnpm</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
-          </div>
-          <div id="content-java" class="runtime-content hidden">
-            <div class="code-head"><b><i class="fa-brands fa-java" style="color:#f87171"></i>java-starter/Application.java</b><span>Java OpenJDK 21</span></div>
-            <pre><code>public class Application {
+          <div class="code-foot"><span data-i18n="code_node_pkg">包管理：支援 npm / yarn / pnpm</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
+        </div>
+        <div id="content-java" class="runtime-content hidden">
+          <div class="code-head"><b><i class="fa-brands fa-java" style="color:#f87171"></i>java-starter/Application.java</b><span>JDK 8 / 17 / 21</span></div>
+          <pre><code>public class Application {
     public static void main(String[] args) {
         System.out.println("[WayHost] High-Performance Java Instance Running.");
         // Support custom JAR execution flags
     }
 }</code></pre>
-            <div class="code-foot"><span data-i18n="code_java_jvm">JVM 參數：自動配置記憶體優化旗標</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
-          </div>
-          <div id="content-mc" class="runtime-content hidden">
-            <div class="code-head"><b><i class="fa-solid fa-cube" style="color:#4ade80"></i>minecraft/server.properties</b><span>Paper 1.20.4+</span></div>
-            <pre><code># WayHost Minecraft Free Server Properties
+          <div class="code-foot"><span data-i18n="code_java_jvm">JVM 參數：自動配置記憶體優化旗標</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
+        </div>
+        <div id="content-mc" class="runtime-content hidden">
+          <div class="code-head"><b><i class="fa-solid fa-cube" style="color:#4ade80"></i>minecraft/server.properties</b><span>Paper · Spigot · Forge · Fabric</span></div>
+          <pre><code># WayHost Minecraft Free Server Properties
 server-port=25565
 online-mode=true
 motd=A Free Minecraft Server Powered by WayHost
 max-players=20
 view-distance=10</code></pre>
-            <div class="code-foot"><span data-i18n="code_mc_sftp">檔案管理：提供 SFTP 傳輸權限與模組安裝</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
-          </div>
+          <div class="code-foot"><span data-i18n="code_mc_sftp">檔案管理：提供 SFTP 傳輸權限與模組安裝</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
         </div>
       </div>
+      <p class="rt-note">上傳檔案，就能開服。套件自動安裝。</p>
     </div>
   </section>
 
   <!-- FEATURES -->
   <section id="features">
-    <div class="wrap">
-      <div class="sec-head center">
-        <div class="sec-label">Features</div>
-        <h2 data-i18n="feat_title">為什麼選擇 WayHost？</h2>
-        <p class="sec-sub" data-i18n="feat_subtitle">簡潔透明的服務條款，沒有複雜的訂閱方案，為您提供安心的免費雲端體驗。</p>
-      </div>
-      <div class="feat-grid">
-        <div class="feat">
-          <div class="fic"><i class="fa-solid fa-gift"></i></div>
+    <div class="sec-head reveal">
+      <h2 data-i18n="feat_title">為什麼選擇 WayHost？</h2>
+      <p data-i18n="feat_subtitle">簡潔透明的服務條款，沒有複雜的訂閱方案，為您提供安心的免費雲端體驗。</p>
+    </div>
+    <div class="wide">
+      <div class="bento">
+        <div class="tile reveal">
+          <div class="ic"><i class="fa-solid fa-gift"></i></div>
+          <div class="big">$0</div>
           <h3 data-i18n="feat_1_title">完全免費，透明無隱藏費用</h3>
           <p data-i18n="feat_1_desc">無需信用卡，沒有隱藏試用期或自動扣款。為個人專案、學生與社群玩家提供無負擔的主機。</p>
         </div>
-        <div class="feat">
-          <div class="fic"><i class="fa-solid fa-gauge-high"></i></div>
+        <div class="tile reveal">
+          <div class="ic"><i class="fa-solid fa-gauge-high"></i></div>
           <h3 data-i18n="feat_2_title">Pterodactyl 控制面板</h3>
           <p data-i18n="feat_2_desc">採用業界廣泛使用的 Pterodactyl 面板，即時監控 CPU 與記憶體使用率，並提供主控台與日誌存取。</p>
         </div>
-        <div class="feat">
-          <div class="fic"><i class="fa-brands fa-discord"></i></div>
+        <div class="tile reveal">
+          <div class="ic"><i class="fa-brands fa-discord"></i></div>
           <h3 data-i18n="feat_3_title">Discord 技術支援社群</h3>
           <p data-i18n="feat_3_desc">遇到架設瓶頸？我們的社群擁有活躍的管理員與開發者夥伴，能夠隨時在 Discord 提供技術協助。</p>
         </div>
@@ -419,72 +384,66 @@ view-distance=10</code></pre>
 
   <!-- FAQ -->
   <section id="faq">
-    <div class="wrap">
-      <div class="sec-head center">
-        <div class="sec-label">FAQ</div>
-        <h2 data-i18n="faq_title">常見問題解答</h2>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary><span data-i18n="faq_1_q">如何開始建立我的第一個免費伺服器？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
-          <div class="ans" data-i18n="faq_1_a">請點擊頁面上的「加入 Discord」按鈕進入 WayHost 官方社群。在 Discord 頻道中點擊開服指示完成驗證，即可自動取得控制面板帳號並部署資源。</div>
-        </details>
-        <details>
-          <summary><span data-i18n="faq_2_q">伺服器節點有哪些限制？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
-          <div class="ans"><span data-i18n="faq_2_a">請查看服務條款</span> <a href="https://terms.wayhost.cc.cd/" target="_blank" rel="noopener noreferrer">terms.wayhost.cc.cd</a></div>
-        </details>
-        <details>
-          <summary><span data-i18n="faq_3_q">我可以上傳模組或安裝特定的 Pip / NPM 套件嗎？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
-          <div class="ans" data-i18n="faq_3_a">可以！您可以自由安裝第三方 Python / Node.js 庫，或是上傳 Minecraft 插件與 Mod 檔案。</div>
-        </details>
-      </div>
+    <div class="sec-head reveal">
+      <h2 data-i18n="faq_title">常見問題解答</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span data-i18n="faq_1_q">如何開始建立我的第一個免費伺服器？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="ans" data-i18n="faq_1_a">請點擊頁面上的「加入 Discord」按鈕進入 WayHost 官方社群。在 Discord 頻道中點擊開服指示完成驗證，即可自動取得控制面板帳號並部署資源。</div>
+      </details>
+      <details>
+        <summary><span data-i18n="faq_2_q">伺服器節點有哪些限制？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="ans"><span data-i18n="faq_2_a">請查看服務條款</span> <a href="https://terms.wayhost.cc.cd/" target="_blank" rel="noopener noreferrer">terms.wayhost.cc.cd</a></div>
+      </details>
+      <details>
+        <summary><span data-i18n="faq_3_q">我可以上傳模組或安裝特定的 Pip / NPM 套件嗎？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="ans" data-i18n="faq_3_a">可以！您可以自由安裝第三方 Python / Node.js 庫，或是上傳 Minecraft 插件與 Mod 檔案。</div>
+      </details>
     </div>
   </section>
 
   <!-- CTA -->
-  <section style="padding-top:8px">
-    <div class="wrap">
-      <div class="cta">
-        <div class="cic"><i class="fa-brands fa-discord"></i></div>
-        <h2 data-i18n="cta_title">立即開始使用 WayHost</h2>
-        <p data-i18n="cta_desc">加入 WayHost 官方 Discord 社群，即可建立您的免費伺服器，開始部署應用程式。</p>
-        <a class="btn btn-primary" style="padding:15px 34px;font-size:15px;border-radius:14px" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i><span data-i18n="cta_btn">加入 Discord 建立伺服器</span></a>
-      </div>
-    </div>
-  </section>
+  <div class="cta reveal">
+    <h2 data-i18n="cta_title">立即開始使用 WayHost</h2>
+    <p data-i18n="cta_desc">加入 WayHost 官方 Discord 社群，即可建立您的免費伺服器，開始部署應用程式。</p>
+    <a class="btn" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i><span data-i18n="cta_btn">加入 Discord 建立伺服器</span></a>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div class="foot-brand">
-        <a href="#" class="logo"><span class="logo-mark"><i class="fa-solid fa-server"></i></span><span>Way<em>Host</em></span></a>
-        <p>WayHost 免費雲端託管服務 — 節點遍佈美國、台灣與馬來西亞，24 小時穩定運行。</p>
+  <div class="foot">
+    <p class="foot-note">WayHost 提供完全免費的雲端託管服務，支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器。節點遍佈美國、台灣與馬來西亞，服務狀態每 5 分鐘即時檢查。實際可用資源依服務條款與節點負載為準。</p>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>服務</h4>
+        <a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">控制面板</a>
+        <a href="https://status.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">服務狀態</a>
+        <a href="https://stat.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">節點監控</a>
       </div>
-      <div class="foot-links">
-        <div class="foot-col">
-          <h4>Service</h4>
-          <a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">控制面板</a>
-          <a href="https://status.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">服務狀態</a>
-          <a href="https://stat.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">節點監控</a>
-        </div>
-        <div class="foot-col">
-          <h4>Resources</h4>
-          <a href="https://docs.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">教學文檔</a>
-          <a href="https://terms.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">服務條款</a>
-          <a href="#faq">常見問題</a>
-        </div>
-        <div class="foot-col">
-          <h4>Community</h4>
-          <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">Discord 社群</a>
-          <a href="#nodes">即時狀態</a>
-          <a href="#runtimes">支援環境</a>
-        </div>
+      <div class="foot-col">
+        <h4>支援環境</h4>
+        <a href="#runtimes">Python 託管</a>
+        <a href="#runtimes">Node.js 託管</a>
+        <a href="#runtimes">Java 託管</a>
+        <a href="#runtimes">Minecraft 伺服器</a>
+      </div>
+      <div class="foot-col">
+        <h4>資源</h4>
+        <a href="https://docs.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">教學文檔</a>
+        <a href="https://terms.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">服務條款</a>
+        <a href="#faq">常見問題</a>
+      </div>
+      <div class="foot-col">
+        <h4>社群</h4>
+        <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">Discord 社群</a>
+        <a href="#features">服務特色</a>
+        <a href="#nodes">即時狀態</a>
       </div>
     </div>
     <div class="copy">
-      <span>© <span id="year"></span> WayHost. All rights reserved.</span>
-      <span class="mono">US ×2 · Taiwan ×1 · Malaysia ×1</span>
+      <span>Copyright © <span id="year"></span> WayHost. All rights reserved.</span>
+      <span>US ×2 · Taiwan ×1 · Malaysia ×1</span>
     </div>
   </div>
 </footer>
@@ -492,9 +451,26 @@ view-distance=10</code></pre>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// scroll reveal
+const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// film play/pause
+const promo = document.getElementById('promo');
+const filmBtn = document.getElementById('film-btn');
+function syncFilmBtn() {
+    filmBtn.innerHTML = '<i class="fa-solid fa-' + (promo.paused ? 'play' : 'pause') + '"></i>';
+}
+filmBtn.addEventListener('click', () => { promo.paused ? promo.play() : promo.pause(); });
+promo.addEventListener('play', syncFilmBtn);
+promo.addEventListener('pause', syncFilmBtn);
+syncFilmBtn();
+
 function switchRuntime(key) {
     document.querySelectorAll('.runtime-content').forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('.runtime-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
     document.getElementById('content-' + key).classList.remove('hidden');
     document.getElementById('btn-' + key).classList.add('active');
 }
@@ -503,7 +479,7 @@ const translations = {
             'zh-TW': {
                 page_title: 'WayHost｜免費雲端託管服務',
                 top_banner_text: '無需信用卡，永久免費使用',
-                top_banner_cta: '加入 Discord 建立伺服器 →',
+                top_banner_cta: '加入 Discord 建立伺服器',
                 nav_nodes: '服務狀態',
                 nav_runtimes: '支援環境',
                 nav_features: '服務特色',
@@ -539,7 +515,7 @@ const translations = {
                 status_checking: '載入中…',
                 hw_ram: 'DDR3 / DDR4 記憶體',
                 hw_ssd: 'NVMe 高速固態硬碟',
-                nodes_apply: '申請開服配額 →',
+                nodes_apply: '申請開服配額',
                 runtimes_title: '完整支援熱門開發環境',
                 runtimes_subtitle: '開箱即用的開源 Console 面板，上傳檔案即可快速開服或發布程式',
                 rt_python: 'Python 託管',
@@ -574,7 +550,7 @@ const translations = {
             'zh-CN': {
                 page_title: 'WayHost｜免费云端托管服务',
                 top_banner_text: '无需信用卡，永久免费使用',
-                top_banner_cta: '加入 Discord 创建服务器 →',
+                top_banner_cta: '加入 Discord 创建服务器',
                 nav_nodes: '服务状态',
                 nav_runtimes: '支持环境',
                 nav_features: '服务特色',
@@ -610,7 +586,7 @@ const translations = {
                 status_checking: '加载中…',
                 hw_ram: 'DDR3 . DDR4 快速内存',
                 hw_ssd: 'NVMe 高速固态硬盘',
-                nodes_apply: '申请开服配额 →',
+                nodes_apply: '申请开服配额',
                 runtimes_title: '完整支持热门开发环境',
                 runtimes_subtitle: '开箱即用的开源 Console 面板，上传文件即可快速开服或发布程序',
                 rt_python: 'Python 托管',
@@ -645,7 +621,7 @@ const translations = {
             'en': {
                 page_title: 'WayHost | Free Cloud Hosting Service',
                 top_banner_text: 'No credit card required, free forever',
-                top_banner_cta: 'Join Discord to Create a Server →',
+                top_banner_cta: 'Join Discord to Create a Server',
                 nav_nodes: 'Status',
                 nav_runtimes: 'Runtimes',
                 nav_features: 'Features',
@@ -681,7 +657,7 @@ const translations = {
                 status_checking: 'Loading…',
                 hw_ram: 'DDR3 / DDR4 High-Speed RAM',
                 hw_ssd: 'NVMe High-Speed SSD',
-                nodes_apply: 'Request Server Quota →',
+                nodes_apply: 'Request Server Quota',
                 runtimes_title: 'Full Support for Popular Runtimes',
                 runtimes_subtitle: 'Out-of-the-box open-source console panel. Upload your files and launch in seconds.',
                 rt_python: 'Python Hosting',
@@ -778,7 +754,6 @@ async function refreshNodes() {
         const res = await fetch(UPPTIME_SUMMARY + '?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error(res.status);
         const list = await res.json();
-        // summary.json 一天才彙總一次；即時狀態改讀每次檢查都更新的 history/*.yml
         await Promise.all(list.map(async svc => {
             try {
                 const y = await fetch('https://raw.githubusercontent.com/Wayne27304/wayne27304.github.io/master/history/' + encodeURIComponent(svc.slug) + '.yml?t=' + Date.now(), { cache: 'no-store' });
@@ -788,7 +763,7 @@ async function refreshNodes() {
                 const time = text.match(/^responseTime:\s*(\d+)/m);
                 if (status) svc.status = status[1];
                 if (time) svc.timeDay = Number(time[1]);
-            } catch (e) { /* 保留 summary 的值 */ }
+            } catch (e) { /* keep summary values */ }
         }));
         services = list;
     } catch (e) {
