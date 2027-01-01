@@ -3,541 +3,842 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WayHost XP｜Wayne 的個人網站</title>
-<meta name="description" content="Wayne 的個人網站，Windows XP 風格。WayHost 免費雲端託管：Python、Node.js、Java、Minecraft，節點遍佈美國、台灣與馬來西亞。">
+<title>WayHost｜免費雲端託管服務</title>
+<meta name="description" content="WayHost 提供完全免費的雲端託管服務，支援 Python、Node.js、Java 與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時穩定運行。">
 <link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden}
-body{font-family:Tahoma,"Microsoft JhengHei","PingFang TC",sans-serif;font-size:13px;color:#000;background:#000;user-select:none}
-button{font-family:inherit;cursor:pointer}
-a{color:#0054e3}
-/* ============ 開機畫面 ============ */
-#boot{position:fixed;inset:0;background:#000;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .45s}
-#boot.gone{opacity:0;pointer-events:none}
-.boot-logo{text-align:center}
-.boot-flag{width:150px;height:118px;margin:0 auto 6px;filter:drop-shadow(0 0 14px rgba(90,140,255,.35))}
-.boot-ms{font-size:15px;letter-spacing:.5px;text-align:left;margin-left:14px}
-.boot-name{font-size:52px;font-weight:700;letter-spacing:-1px;line-height:1.05}
-.boot-name .xp{color:#f26522;font-size:34px;vertical-align:super;font-weight:700;margin-left:4px}
-.boot-edition{font-size:19px;letter-spacing:3px;margin-top:2px}
-.boot-bar{width:190px;height:17px;border:2px solid #b9b9b9;border-radius:4px;margin-top:56px;overflow:hidden;position:relative;background:#000}
-.boot-blocks{position:absolute;top:2px;left:-60px;display:flex;gap:3px;animation:bootslide 1.7s linear infinite}
-.boot-blocks i{width:11px;height:9px;background:linear-gradient(180deg,#7aa5f8,#2b4fd8);border-radius:1px;display:block}
-@keyframes bootslide{to{left:200px}}
-.boot-foot{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:space-between;padding:0 34px;font-size:13px;color:#d6d6d6}
-.boot-skip{position:absolute;bottom:58px;font-size:12px;color:#8a8a8a}
-/* ============ 歡迎畫面 ============ */
-#welcome{position:fixed;inset:0;z-index:990;display:none;flex-direction:column;background:radial-gradient(ellipse at 78% 32%,#8fb7e8 0%,#5a7edc 34%,#3c5fc4 62%,#2e4aa8 100%);transition:opacity .45s}
-#welcome.show{display:flex}
-#welcome.gone{opacity:0;pointer-events:none}
-.wel-band{height:12%;background:linear-gradient(180deg,#0d2a8a,#123a9e);flex:none}
-.wel-band.top{border-bottom:2px solid #f0a13c}
-.wel-band.bottom{border-top:2px solid #f0a13c}
-.wel-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:44px;padding:0 6vw}
-.wel-left{text-align:right;color:#fff}
-.wel-left .wel-logo{font-size:30px;font-weight:700;text-shadow:2px 2px 4px rgba(0,0,60,.55)}
-.wel-left .wel-logo .xp{color:#ffb25e;font-size:20px;vertical-align:super}
-.wel-left p{margin-top:8px;font-size:14px;text-shadow:1px 1px 3px rgba(0,0,60,.6)}
-.wel-div{width:1px;align-self:stretch;margin:9% 0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.65),transparent)}
-.wel-user{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:8px;color:#fff}
-.wel-avatar{width:58px;height:58px;border-radius:6px;border:2px solid #ffd98a;background:linear-gradient(145deg,#f7b733,#fc4a1a);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);box-shadow:2px 2px 6px rgba(0,0,60,.45)}
-.wel-user b{font-size:21px;display:block;text-shadow:1px 1px 3px rgba(0,0,60,.6)}
-.wel-user span{font-size:13px;opacity:.92}
-.wel-title{position:absolute;left:0;right:0;top:44%;text-align:center;color:#fff;font-size:42px;font-style:italic;font-weight:700;text-shadow:2px 2px 6px rgba(0,0,60,.55);pointer-events:none}
-/* ============ 桌面 ============ */
-#desktop{position:fixed;inset:0;bottom:34px;display:none;overflow:hidden;background:linear-gradient(180deg,#2f6fd0 0%,#4a90d9 30%,#79b4e6 52%,#a8d3f0 66%,#cfe8c8 78%,#7fbf4d 100%)}
-#desktop.show{display:block}
-#bliss{position:absolute;inset:0;width:100%;height:100%}
-#icons{position:absolute;top:12px;left:12px;display:grid;grid-template-columns:repeat(2,86px);gap:8px 6px;z-index:2}
-.icon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px 5px;border:1px solid transparent;border-radius:3px;background:none;color:#fff;width:86px}
-.icon svg{width:40px;height:40px;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45))}
-.icon span{font-size:12px;line-height:1.25;text-align:center;text-shadow:1px 1px 2px #000,0 0 5px rgba(0,0,0,.75);padding:0 3px;border-radius:2px}
-.icon.sel{background:rgba(11,97,255,.28);border-color:rgba(255,255,255,.45)}
-.icon.sel span{background:#0b61ff;text-shadow:none}
-/* ============ 視窗 ============ */
-.win{position:absolute;background:#ece9d8;border:1px solid #0831d9;border-radius:9px 9px 4px 4px;box-shadow:3px 4px 16px rgba(0,0,0,.45);display:flex;flex-direction:column;min-width:280px;max-width:calc(100vw - 12px);max-height:calc(100% - 14px)}
-.win.inactive{border-color:#7a8fc7;box-shadow:2px 2px 10px rgba(0,0,0,.3)}
-.titlebar{height:30px;flex:none;display:flex;align-items:center;gap:7px;padding:0 6px 0 10px;border-radius:8px 8px 0 0;color:#fff;font-weight:700;font-size:13px;text-shadow:1px 1px 2px rgba(0,0,0,.65);background:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 100%);cursor:move;touch-action:none}
-.win.inactive .titlebar{background:linear-gradient(180deg,#a9bde8,#8ba3d9 45%,#7d97cf);text-shadow:none}
-.titlebar svg{width:17px;height:17px;flex:none}
-.titlebar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
-.tbtns{display:flex;gap:2px;flex:none}
-.tbtn{width:22px;height:22px;border:1px solid rgba(255,255,255,.85);border-radius:4px;color:#fff;font-size:12px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#5e8bf5,#2f5fe0 55%,#2456c8);box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}
-.tbtn:hover{filter:brightness(1.18)}
-.tbtn.close{background:linear-gradient(180deg,#f3a08e,#e97b68 45%,#d84b36 60%,#c73a26)}
-.menubar{flex:none;display:flex;gap:14px;padding:4px 10px;font-size:12px;border-bottom:1px solid #d4d0c8;background:#ece9d8}
-.menubar span{cursor:default}
-.menubar span:hover{color:#0054e3}
-.winbody{overflow:auto;padding:14px 16px;line-height:1.65;user-select:text}
-.winbody h2{font-size:19px;margin-bottom:6px}
-.winbody h3{font-size:14px;margin:14px 0 5px;color:#0b3fa8}
-.winbody p{margin-bottom:8px}
-.winbody ul{margin:0 0 8px 20px}
-.winbody li{margin-bottom:3px}
-.xpbtn{display:inline-block;padding:5px 16px;margin:3px 5px 3px 0;background:linear-gradient(180deg,#fff,#ecebe5 45%,#ddd8c4);border:1px solid #003c74;border-radius:4px;color:#000;text-decoration:none;font-size:13px;box-shadow:inset 0 0 0 1px #fff}
-.xpbtn:hover{box-shadow:inset 0 0 0 2px #f9c86b}
-.xpbtn:active{background:#e3ddc8}
-.notepad{background:#fff;font-family:"Courier New",monospace;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
-.spec{width:100%;border-collapse:collapse;background:#fff;border:1px solid #a0a0a0}
-.spec td{border-bottom:1px solid #e4e0d2;padding:6px 10px;vertical-align:top}
-.spec td:first-child{width:118px;font-weight:700;background:#f4f2e7;color:#0b3fa8}
-.svc{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #c8c4b4;border-radius:4px;padding:8px 11px;margin-bottom:7px}
-.svc .dot{width:11px;height:11px;border-radius:50%;background:#bbb;flex:none;box-shadow:inset -1px -1px 2px rgba(0,0,0,.35)}
-.svc .dot.up{background:#39c53d}.svc .dot.down{background:#e03a2b}
-.svc b{flex:1}
-.svc small{color:#555;text-align:right}
-.avatar-big{width:76px;height:76px;border-radius:8px;border:2px solid #f0a13c;background:linear-gradient(145deg,#f7b733,#fc4a1a);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);flex:none}
-.about-head{display:flex;gap:15px;align-items:center;margin-bottom:10px}
-.about-head h2{margin:0;font-size:24px}
-.about-head p{margin:2px 0 0;color:#444}
-video.promo{width:100%;display:block;background:#000;border-radius:3px}
-/* ============ 工作列 ============ */
-#taskbar{position:fixed;left:0;right:0;bottom:0;height:34px;z-index:500;display:none;align-items:stretch;background:linear-gradient(180deg,#245edb 0%,#3f8cf3 9%,#245edb 18%,#245edb 92%,#1941a5 100%);box-shadow:0 -1px 4px rgba(0,0,0,.35)}
-#taskbar.show{display:flex}
-#startbtn{flex:none;display:flex;align-items:center;gap:7px;padding:0 22px 2px 13px;border:none;border-radius:0 12px 14px 0;color:#fff;font-size:17px;font-style:italic;font-weight:700;text-shadow:1px 1px 2px rgba(0,0,0,.6);background:linear-gradient(180deg,#5eac56 0%,#3c873c 12%,#3c873c 88%,#2c6b2c 100%);box-shadow:inset -2px 0 4px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.5)}
-#startbtn:hover{filter:brightness(1.12)}
-#startbtn svg{width:21px;height:17px}
-#tasks{flex:1;display:flex;align-items:center;gap:5px;padding:3px 8px;overflow:hidden}
-.task{height:26px;max-width:190px;flex:1;display:flex;align-items:center;gap:7px;padding:0 10px;border:none;border-radius:4px;color:#fff;font-size:12.5px;text-align:left;background:linear-gradient(180deg,#4d84e8,#3a6fd6);box-shadow:inset 0 1px 1px rgba(255,255,255,.4);white-space:nowrap;overflow:hidden}
-.task svg{width:16px;height:16px;flex:none}
-.task span{overflow:hidden;text-overflow:ellipsis}
-.task.active{background:linear-gradient(180deg,#1e4fa8,#2c5fc0);box-shadow:inset 1px 2px 4px rgba(0,0,0,.45)}
-.task:hover{filter:brightness(1.14)}
-#tray{flex:none;display:flex;align-items:center;gap:9px;padding:0 15px;color:#fff;font-size:12.5px;background:linear-gradient(180deg,#1290e9 0%,#19b9f3 9%,#1290e9 18%,#1290e9 92%,#0d6fb8 100%);box-shadow:inset 2px 0 4px rgba(0,0,0,.22)}
-/* ============ 開始功能表 ============ */
-#startmenu{position:fixed;left:0;bottom:34px;width:min(400px,96vw);z-index:510;display:none;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:3px -3px 16px rgba(0,0,0,.45);border:1px solid #0831d9;border-bottom:none}
-#startmenu.show{display:block}
-.sm-head{display:flex;align-items:center;gap:12px;padding:11px 14px;color:#fff;background:linear-gradient(180deg,#1b62d6,#0f4cb8);border-bottom:2px solid #f0a13c}
-.sm-head .wel-avatar{width:46px;height:46px;font-size:24px}
-.sm-head b{font-size:17px;text-shadow:1px 1px 2px rgba(0,0,0,.55)}
-.sm-body{display:flex;background:#fff}
-.sm-left{flex:1.15;padding:8px 5px}
-.sm-right{flex:1;padding:8px 5px;background:#d3e5fa;border-left:1px solid #b9d2f2}
-.sm-item{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border:none;background:none;text-align:left;font-size:13px;border-radius:3px;color:#000;text-decoration:none}
-.sm-item svg{width:30px;height:30px;flex:none}
-.sm-right .sm-item svg{width:24px;height:24px}
-.sm-item b{display:block;font-size:13px}
-.sm-item small{color:#666;font-size:11.5px}
-.sm-item:hover{background:#316ac5;color:#fff}
-.sm-item:hover small{color:#dbe7ff}
-.sm-foot{display:flex;justify-content:flex-end;gap:8px;padding:9px 12px;background:linear-gradient(180deg,#1b62d6,#0f4cb8)}
-.sm-foot button{display:flex;align-items:center;gap:6px;background:none;border:none;color:#fff;font-size:13px;padding:3px 6px;border-radius:3px}
-.sm-foot button:hover{background:rgba(255,255,255,.18)}
-.sm-foot .pwr{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.7)}
-/* ============ 關機畫面 ============ */
-#shutdown{position:fixed;inset:0;z-index:1010;display:none;flex-direction:column;background:radial-gradient(ellipse at 78% 32%,#8fb7e8 0%,#5a7edc 34%,#3c5fc4 62%,#2e4aa8 100%);color:#fff}
-#shutdown.show{display:flex}
-#shutdown .wel-mid{flex-direction:column;gap:16px;text-align:center}
-#shutdown h1{font-size:34px;font-style:italic;text-shadow:2px 2px 6px rgba(0,0,60,.55)}
-#shutdown p{font-size:15px;text-shadow:1px 1px 3px rgba(0,0,60,.6)}
-@media (max-width:640px){
-  #icons{grid-template-columns:repeat(2,80px)}
-  .icon{width:80px}
-  .wel-mid{gap:18px}.wel-left{display:none}.wel-div{display:none}
-  .boot-name{font-size:42px}
-  .win{min-width:0}
+:root{
+  --ink:#1d1d1f; --gray:#6e6e73; --faint:#86868b; --bg:#fbfbfd; --tile:#f5f5f7;
+  --blue:#0066cc; --blue-h:#0077ed; --line:#d2d2d7; --green:#248a3d; --amber:#b25000; --red:#d70015;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue','Noto Sans TC',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+::selection{background:#b3d7ff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+.wide{max-width:1200px;margin:0 auto;padding:0 22px}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(22,22,23,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:48px;max-width:1024px;margin:0 auto;padding:0 22px;font-size:12px;color:rgba(255,255,255,.82)}
+.logo{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#f5f5f7}
+.nav-links{display:flex;gap:34px}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:18px}
+.lang select option{color:#1d1d1f}
+.lang select{appearance:none;border:none;background:transparent;font-size:12px;color:rgba(255,255,255,.82);cursor:pointer;outline:none;font-family:inherit;padding-right:2px}
+.nav-cta{background:var(--blue);color:#fff!important;padding:5px 13px;border-radius:980px;font-size:12px;transition:background .2s}
+.nav-cta:hover{background:var(--blue-h)}
+.ribbon{background:var(--tile);text-align:center;font-size:13px;color:var(--ink);padding:13px 22px}
+.ribbon a{color:var(--blue)}
+.ribbon a:hover{text-decoration:underline}
+
+/* hero */
+.hero{text-align:center;padding:84px 22px 0}
+.eyebrow{font-size:21px;font-weight:700;color:#f56300;letter-spacing:.01em}
+.hero h1{font-size:clamp(44px,7.5vw,84px);font-weight:700;letter-spacing:-.022em;line-height:1.07;margin-top:6px}
+.hero h1 .sub{display:block;color:var(--gray)}
+.hero .lede{font-size:clamp(19px,2.6vw,27px);font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--ink);max-width:760px;margin:26px auto 0}
+.hero .lede span{color:var(--gray)}
+.hero-links{margin-top:20px;font-size:19px;display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
+.hero-links a{color:var(--blue)}
+.hero-links a:hover{text-decoration:underline}
+.hero-links i{font-size:13px;margin-left:5px}
+.hero-links{align-items:center}
+.pill-btn{background:var(--blue);color:#fff!important;padding:11px 26px;border-radius:980px;font-size:17px;font-weight:600;transition:background .2s}
+.pill-btn:hover{background:var(--blue-h);text-decoration:none!important}
+.status-line{margin-top:26px;display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--gray)}
+.dot{width:9px;height:9px;border-radius:50%;background:#c7c7cc;flex:none}
+.dot.up{background:#30d158}
+.dot.warn{background:#ff9f0a}
+.status-line .nodes{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--faint)}
+
+/* film */
+.film{max-width:1200px;margin:56px auto 0;padding:0 22px}
+.hero{background:#f5f5f7;padding-bottom:64px}
+.film-frame{position:relative;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.28)}
+.film-frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.film-btn{position:absolute;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(210,210,215,.65);backdrop-filter:blur(8px);color:#1d1d1f;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.film-btn:hover{background:rgba(210,210,215,.9)}
+.film-cap{text-align:center;color:var(--faint);font-size:13px;margin-top:18px}
+
+/* big statement / dark */
+.dark{background:#000;color:#f5f5f7;margin-top:12px}
+.dark .inner{padding:120px 22px;text-align:center}
+.dark h2{font-size:clamp(40px,6.5vw,76px);font-weight:700;letter-spacing:-.022em;line-height:1.1}
+.dark h2 .dim{color:#86868b}
+.dark p{color:#a1a1a6;font-size:clamp(17px,2.2vw,23px);font-weight:600;max-width:720px;margin:28px auto 0;line-height:1.45}
+.big-stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1024px;margin:76px auto 0;gap:20px}
+.big-stat .n{font-size:clamp(44px,6vw,72px);font-weight:700;letter-spacing:-.02em;line-height:1}
+.big-stat .l{color:#86868b;font-size:15px;font-weight:600;margin-top:10px}
+.node-lines{margin-top:84px;font-size:clamp(26px,4.4vw,48px);font-weight:700;letter-spacing:-.015em;line-height:1.55}
+.node-lines .dim{color:#86868b}
+
+/* sections */
+section{padding:110px 0 0}
+.sec-head{text-align:center;max-width:780px;margin:0 auto 54px;padding:0 22px}
+.sec-head h2{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
+.sec-head p{color:var(--gray);font-size:clamp(17px,2.2vw,22px);font-weight:600;margin-top:18px;line-height:1.45}
+
+/* status card */
+.card{background:#fff;border-radius:28px;box-shadow:0 12px 44px rgba(0,0,0,.08);overflow:hidden}
+.card-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 32px;border-bottom:1px solid #e8e8ed;flex-wrap:wrap}
+.card-bar .t{font-weight:700;font-size:17px;display:flex;align-items:center;gap:11px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--gray)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+thead th{text-align:left;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--faint);padding:16px 32px 10px}
+thead th:last-child,tbody td:last-child{text-align:right}
+tbody td{padding:19px 32px;border-top:1px solid #f0f0f3;font-size:15.5px;vertical-align:middle}
+.svc{display:flex;align-items:center;gap:14px;font-weight:600;white-space:nowrap}
+.svc img{width:24px;height:24px;border-radius:6px}
+.host{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--gray)}
+.host:hover{color:var(--blue)}
+.num{font-family:'JetBrains Mono',monospace;font-size:14.5px;white-space:nowrap}
+.num.dim{color:var(--gray)}
+.pill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13.5px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.up{color:var(--green)} .pill.down{color:var(--red)} .pill.degraded{color:var(--amber)} .pill.unknown{color:var(--faint)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 32px;border-top:1px solid #e8e8ed;font-size:13.5px;color:var(--faint);flex-wrap:wrap}
+.card-foot .specs{display:flex;gap:26px;flex-wrap:wrap}
+.card-foot a{color:var(--blue);font-weight:600}
+.card-foot a:hover{text-decoration:underline}
+.empty{text-align:center;color:var(--faint);padding:44px 22px}
+.empty a{color:var(--blue);font-weight:600}
+
+/* runtimes */
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:36px;padding:0 22px}
+.tab{border:none;background:var(--tile);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;padding:11px 24px;border-radius:980px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:9px}
+.tab:hover{background:#e8e8ed}
+.tab.active{background:var(--ink);color:#fff}
+.code-card{background:#1d1d1f;border-radius:28px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.22);text-align:left}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 32px;border-bottom:1px solid rgba(255,255,255,.12);color:#f5f5f7;font-size:14px}
+.code-head b{display:flex;align-items:center;gap:11px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500}
+.code-head span{color:#86868b;font-size:13px}
+.code-card pre{padding:30px 32px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.8;color:#e8e8ed;overflow-x:auto}
+.code-foot{display:flex;justify-content:space-between;gap:12px;padding:18px 32px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#86868b;flex-wrap:wrap}
+.code-foot .ok{color:#30d158;font-weight:600}
+.hidden{display:none!important}
+.rt-note{text-align:center;color:var(--faint);font-size:14px;margin-top:22px}
+
+/* bento features */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:var(--tile);border-radius:28px;padding:44px 38px;min-height:340px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.tile:hover{transform:scale(1.015)}
+.tile .ic{font-size:34px;margin-bottom:auto}
+.tile h3{font-size:27px;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-top:44px}
+.tile p{color:var(--gray);font-size:16px;font-weight:500;margin-top:12px;line-height:1.55}
+.tile .big{font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:44px}
+
+/* apple promo grid */
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.promo{border-radius:0;min-height:560px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 40px 0;overflow:hidden;position:relative}
+.promo h3{font-size:40px;font-weight:700;letter-spacing:-.018em;line-height:1.12}
+.promo p{font-size:19px;font-weight:500;margin-top:10px;max-width:440px;line-height:1.4}
+.promo .links{margin-top:16px;display:flex;gap:26px;font-size:16px}
+.promo .links a{color:var(--blue)}
+.promo .links a:hover{text-decoration:underline}
+.promo .links i{font-size:11px;margin-left:4px}
+.promo .art{margin-top:auto;font-size:170px;line-height:1;padding:56px 0 64px}
+.promo.dark-tile{background:#000;color:#f5f5f7}
+.promo.dark-tile p{color:#a1a1a6}
+.promo.dark-tile .links a{color:#2997ff}
+.promo.light-tile{background:#f5f5f7;color:var(--ink)}
+.promo.light-tile p{color:var(--gray)}
+@media(max-width:860px){.promo-grid{grid-template-columns:1fr}.promo{min-height:480px}.promo h3{font-size:32px}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;padding:0 22px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 4px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .chev{color:var(--faint);font-size:14px;transition:transform .3s;flex:none}
+details[open] summary .chev{transform:rotate(180deg)}
+details .ans{padding:0 4px 28px;color:var(--gray);font-size:16px;line-height:1.65;max-width:700px}
+details .ans a{color:var(--blue)}
+details .ans a:hover{text-decoration:underline}
+
+/* cta */
+.cta{text-align:center;padding:130px 22px 120px}
+.cta h2{font-size:clamp(40px,6.5vw,72px);font-weight:700;letter-spacing:-.022em;line-height:1.1}
+.cta p{color:var(--gray);font-size:clamp(17px,2.2vw,22px);font-weight:600;margin:24px auto 0;max-width:640px;line-height:1.45}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-size:17px;font-weight:600;padding:15px 32px;border-radius:980px;margin-top:36px;transition:background .2s,transform .15s}
+.btn:hover{background:var(--blue-h)}
+.btn:active{transform:scale(.97)}
+
+/* footer */
+footer{background:var(--tile);font-size:12.5px;color:var(--gray)}
+.foot{max-width:1024px;margin:0 auto;padding:44px 22px 30px}
+.foot-note{padding-bottom:20px;border-bottom:1px solid var(--line);line-height:1.7;color:var(--faint)}
+.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:26px 0}
+.foot-col h4{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:11px}
+.foot-col a{display:block;padding:4px 0;color:var(--gray)}
+.foot-col a:hover{text-decoration:underline}
+.copy{padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint)}
+
+@media(max-width:860px){
+  .nav-links{display:none}
+  .big-stats{grid-template-columns:repeat(2,1fr);gap:44px 20px}
+  .bento{grid-template-columns:1fr}
+  .tile{min-height:0}
+  .foot-cols{grid-template-columns:repeat(2,1fr)}
+  thead th,tbody td{padding-left:20px;padding-right:20px}
+  .card-bar,.card-foot{padding-left:20px;padding-right:20px}
+  section{padding-top:80px}
+  .hero{padding-top:56px}
 }
 </style>
 </head>
 <body>
-<!-- 開機 -->
-<div id="boot" title="點一下跳過">
-  <div class="boot-logo">
-    <svg class="boot-flag" viewBox="0 0 150 118" aria-hidden="true">
-      <path d="M8 18 Q38 8 68 16 L68 52 Q38 44 8 54 Z" fill="#f65314"/>
-      <path d="M76 17 Q110 10 142 4 L142 42 Q110 48 76 53 Z" fill="#7fba00"/>
-      <path d="M8 62 Q38 52 68 60 L68 98 Q38 90 8 100 Z" fill="#00a4ef"/>
-      <path d="M76 61 Q110 56 142 50 L142 90 Q110 96 76 99 Z" fill="#ffbb00"/>
-    </svg>
-    <div class="boot-ms">Wayne</div>
-    <div class="boot-name">WayHost<span class="xp">XP</span></div>
-    <div class="boot-edition">個人網站版</div>
-  </div>
-  <div class="boot-bar"><div class="boot-blocks"><i></i><i></i><i></i></div></div>
-  <div class="boot-skip">點一下畫面可跳過開機動畫</div>
-  <div class="boot-foot"><span>Copyright © Wayne</span><span>WayHost</span></div>
-</div>
 
-<!-- 歡迎 -->
-<div id="welcome">
-  <div class="wel-band top"></div>
-  <div class="wel-mid">
-    <div class="wel-left">
-      <div class="wel-logo">WayHost<span class="xp">XP</span></div>
-      <p>若要開始，請點選您的使用者名稱</p>
-    </div>
-    <div class="wel-div"></div>
-    <div class="wel-user">
-      <div class="wel-avatar">W</div>
-      <div><b>Wayne</b><span>正在載入個人設定…</span></div>
+<header>
+  <div class="nav">
+    <a href="#" class="logo">WayHost</a>
+    <nav class="nav-links">
+      <a href="#nodes" data-i18n="nav_nodes">服務狀態</a>
+      <a href="#runtimes" data-i18n="nav_runtimes">支援環境</a>
+      <a href="#features" data-i18n="nav_features">服務特色</a>
+      <a href="#faq" data-i18n="nav_faq">常見問題</a>
+      <a href="https://docs.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">教學文檔</a>
+      <a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">控制面板</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang">
+        <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <a class="nav-cta" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer" data-i18n="nav_create">立即建立伺服器</a>
     </div>
   </div>
-  <div class="wel-title">歡迎使用</div>
-  <div class="wel-band bottom"></div>
-</div>
+</header>
+<div class="ribbon"><span data-i18n="top_banner_text">無需信用卡，永久免費使用</span> <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><span data-i18n="top_banner_cta">加入 Discord 建立伺服器</span> &gt;</a></div>
 
-<!-- 桌面 -->
-<div id="desktop">
-  <svg id="bliss" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1f5fc4"/><stop offset=".45" stop-color="#4a90d9"/>
-        <stop offset=".72" stop-color="#9fd0f2"/><stop offset="1" stop-color="#dff2fb"/>
-      </linearGradient>
-      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#8fd14f"/><stop offset=".55" stop-color="#5da832"/><stop offset="1" stop-color="#3c7d1e"/>
-      </linearGradient>
-      <radialGradient id="cloud" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="1600" height="1000" fill="url(#sky)"/>
-    <ellipse cx="320" cy="170" rx="300" ry="62" fill="url(#cloud)"/>
-    <ellipse cx="1150" cy="120" rx="380" ry="74" fill="url(#cloud)"/>
-    <ellipse cx="820" cy="300" rx="260" ry="46" fill="url(#cloud)" opacity=".8"/>
-    <ellipse cx="1450" cy="330" rx="240" ry="42" fill="url(#cloud)" opacity=".75"/>
-    <path d="M0 640 Q420 470 900 585 Q1300 680 1600 600 L1600 1000 L0 1000 Z" fill="url(#hill)"/>
-    <path d="M0 640 Q420 470 900 585 Q1300 680 1600 600 L1600 640 Q1280 722 880 628 Q420 520 0 688 Z" fill="#a5dd6a" opacity=".55"/>
-  </svg>
-  <div id="icons"></div>
-  <div id="windows"></div>
-</div>
-
-<!-- 開始功能表 -->
-<div id="startmenu">
-  <div class="sm-head"><div class="wel-avatar">W</div><b>Wayne</b></div>
-  <div class="sm-body">
-    <div class="sm-left" id="sm-left"></div>
-    <div class="sm-right" id="sm-right"></div>
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow reveal">WayHost</div>
+    <h1 class="reveal"><span data-i18n="hero_title_1">穩定可靠的免費雲端託管</span><span class="sub" data-i18n="hero_title_2">全天候運行，值得信賴</span></h1>
+    <p class="lede reveal"><span data-i18n="hero_desc">WayHost 為開發者、學生與社群提供完全免費的託管服務。支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時不間斷運行。</span></p>
+    <div class="hero-links reveal">
+      <a class="pill-btn" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer" data-i18n="hero_btn_discord">加入 Discord 建立伺服器</a>
+      <a href="#nodes"><span data-i18n="hero_btn_nodes">查看即時服務狀態</span><i class="fa-solid fa-chevron-right"></i></a>
+    </div>
+    <div class="reveal"><span class="status-line">
+      <span id="hero-status-dot" class="dot"></span>
+      <span id="hero-status-text" data-i18n="status_checking">載入中…</span>
+      <span class="nodes">US ×2 · Taiwan ×1 · Malaysia ×1</span>
+    </span></div>
   </div>
-  <div class="sm-foot">
-    <button id="btn-restart"><span class="pwr" style="background:linear-gradient(180deg,#8fd14f,#4c9428)">↻</span>重新啟動</button>
-    <button id="btn-shutdown"><span class="pwr" style="background:linear-gradient(180deg,#f3a08e,#d84b36)">⏻</span>關閉電腦</button>
-  </div>
-</div>
 
-<!-- 工作列 -->
-<div id="taskbar">
-  <button id="startbtn">
-    <svg viewBox="0 0 150 118" aria-hidden="true">
-      <path d="M8 18 Q38 8 68 16 L68 52 Q38 44 8 54 Z" fill="#f65314"/>
-      <path d="M76 17 Q110 10 142 4 L142 42 Q110 48 76 53 Z" fill="#7fba00"/>
-      <path d="M8 62 Q38 52 68 60 L68 98 Q38 90 8 100 Z" fill="#00a4ef"/>
-      <path d="M76 61 Q110 56 142 50 L142 90 Q110 96 76 99 Z" fill="#ffbb00"/>
-    </svg>開始
-  </button>
-  <div id="tasks"></div>
-  <div id="tray"><span id="clock">--:--</span></div>
-</div>
-
-<!-- 關機 -->
-<div id="shutdown">
-  <div class="wel-band top"></div>
-  <div class="wel-mid">
-    <h1 id="sd-title">Windows 正在關機…</h1>
-    <p id="sd-sub">正在儲存您的設定</p>
+  <!-- FILM -->
+  <div class="film reveal">
+    <div class="film-frame">
+      <video id="promo" src="promo.mp4" poster="promo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button class="film-btn" id="film-btn" aria-label="Play / Pause"><i class="fa-solid fa-pause"></i></button>
+    </div>
+    <p class="film-cap">WayHost 介紹影片</p>
   </div>
-  <div class="wel-band bottom"></div>
-</div>
+
+  <!-- DARK STATEMENT -->
+  <div class="dark">
+    <div class="inner wrap">
+      <h2 class="reveal">完全免費。<span class="dim">無需信用卡。</span><br>24/7 全天運行。</h2>
+      <p class="reveal">沒有隱藏試用期，不會自動扣款。一個面板，全部搞定。</p>
+      <div class="big-stats reveal">
+        <div class="big-stat"><div class="n">4</div><div class="l" data-i18n="stat_nodes">服務節點</div></div>
+        <div class="big-stat"><div class="n">3</div><div class="l" data-i18n="stat_regions">國家 / 地區</div></div>
+        <div class="big-stat"><div class="n">24/7</div><div class="l" data-i18n="stat_uptime">全天候運行</div></div>
+        <div class="big-stat"><div class="n">$0</div><div class="l" data-i18n="stat_price">完全免費</div></div>
+      </div>
+      <div class="node-lines reveal">
+        美國 <span class="dim">×2</span><br>
+        台灣 <span class="dim">×1</span><br>
+        馬來西亞 <span class="dim">×1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <section id="nodes">
+    <div class="sec-head reveal">
+      <h2 data-i18n="nodes_title">服務狀態</h2>
+      <p data-i18n="nodes_subtitle">節點：美國 ×2、台灣 ×1、馬來西亞 ×1。以下為各項服務的即時狀態，由 Upptime 監控</p>
+    </div>
+    <div class="wide reveal">
+      <div class="card">
+        <div class="card-bar">
+          <span class="t"><span class="dot up"></span>status.wayhost.cc.cd</span>
+          <span class="live"><span data-i18n="nodes_refresh">每 5 分鐘即時檢查</span></span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr>
+              <th data-i18n="th_location">服務</th>
+              <th data-i18n="th_env">網址</th>
+              <th data-i18n="th_latency">回應時間 (24h)</th>
+              <th data-i18n="th_uptime">可用率 (24h)</th>
+              <th data-i18n="th_status">狀態</th>
+            </tr></thead>
+            <tbody id="nodes-body"></tbody>
+          </table>
+        </div>
+        <div class="card-foot">
+          <div class="specs">
+            <span data-i18n="hw_ram">DDR3 / DDR4 記憶體</span>
+            <span data-i18n="hw_ssd">NVMe 高速固態硬碟</span>
+            <span>DDoS Protection</span>
+          </div>
+          <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><span data-i18n="nodes_apply">申請開服配額</span> &gt;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUNTIMES -->
+  <section id="runtimes">
+    <div class="sec-head reveal">
+      <h2 data-i18n="runtimes_title">完整支援熱門開發環境</h2>
+      <p data-i18n="runtimes_subtitle">開箱即用的開源 Console 面板，上傳檔案即可快速開服或發布程式</p>
+    </div>
+    <div class="tabs reveal">
+      <button id="btn-python" class="tab active" onclick="switchRuntime('python')"><i class="fa-brands fa-python"></i><span data-i18n="rt_python">Python 託管</span></button>
+      <button id="btn-node" class="tab" onclick="switchRuntime('node')"><i class="fa-brands fa-node-js"></i><span data-i18n="rt_node">Node.js 託管</span></button>
+      <button id="btn-java" class="tab" onclick="switchRuntime('java')"><i class="fa-brands fa-java"></i><span data-i18n="rt_java">Java 託管</span></button>
+      <button id="btn-mc" class="tab" onclick="switchRuntime('mc')"><i class="fa-solid fa-cube"></i><span data-i18n="rt_mc">Minecraft 伺服器</span></button>
+    </div>
+    <div class="wrap reveal">
+      <div class="code-card">
+        <div id="content-python" class="runtime-content">
+          <div class="code-head"><b><i class="fa-brands fa-python" style="color:#facc15"></i>python-starter/bot.py</b><span>discord.py · Flask · FastAPI</span></div>
+          <pre><code>import discord
+from discord.ext import commands
+
+# WayHost Free Python Bot Starter
+intents = discord.Intents.default()
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f"[WayHost] Bot is online: {bot.user}")
+
+bot.run("YOUR_DISCORD_TOKEN")</code></pre>
+          <div class="code-foot"><span data-i18n="code_py_pkg">包管理：支援 requirements.txt 自動安裝</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
+        </div>
+        <div id="content-node" class="runtime-content hidden">
+          <div class="code-head"><b><i class="fa-brands fa-node-js" style="color:#4ade80"></i>node-starter/index.js</b><span>discord.js · Express · NestJS</span></div>
+          <pre><code>const { Client, GatewayIntentBits } = require('discord.js');
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once('ready', () =&gt; {
+    console.log(`[WayHost] Node.js Service Online: ${client.user.tag}`);
+});
+
+client.login(process.env.DISCORD_TOKEN);</code></pre>
+          <div class="code-foot"><span data-i18n="code_node_pkg">包管理：支援 npm / yarn / pnpm</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
+        </div>
+        <div id="content-java" class="runtime-content hidden">
+          <div class="code-head"><b><i class="fa-brands fa-java" style="color:#f87171"></i>java-starter/Application.java</b><span>JDK 8 / 17 / 21</span></div>
+          <pre><code>public class Application {
+    public static void main(String[] args) {
+        System.out.println("[WayHost] High-Performance Java Instance Running.");
+        // Support custom JAR execution flags
+    }
+}</code></pre>
+          <div class="code-foot"><span data-i18n="code_java_jvm">JVM 參數：自動配置記憶體優化旗標</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
+        </div>
+        <div id="content-mc" class="runtime-content hidden">
+          <div class="code-head"><b><i class="fa-solid fa-cube" style="color:#4ade80"></i>minecraft/server.properties</b><span>Paper · Spigot · Forge · Fabric</span></div>
+          <pre><code># WayHost Minecraft Free Server Properties
+server-port=25565
+online-mode=true
+motd=A Free Minecraft Server Powered by WayHost
+max-players=20
+view-distance=10</code></pre>
+          <div class="code-foot"><span data-i18n="code_mc_sftp">檔案管理：提供 SFTP 傳輸權限與模組安裝</span><span class="ok" data-i18n="code_status">狀態：24/7 背景運作</span></div>
+        </div>
+      </div>
+      <p class="rt-note">上傳檔案，就能開服。套件自動安裝。</p>
+    </div>
+  </section>
+
+  <!-- PROMO GRID -->
+  <div class="promo-grid" id="features">
+    <div class="promo light-tile reveal">
+      <h3 data-i18n="rt_python">Python 託管</h3>
+      <p>discord.py · Flask · FastAPI<br>requirements.txt 自動安裝。</p>
+      <div class="links"><a href="#runtimes">進一步了解<i class="fa-solid fa-chevron-right"></i></a><a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">建立伺服器<i class="fa-solid fa-chevron-right"></i></a></div>
+      <div class="art"><i class="fa-brands fa-python" style="color:#3776ab"></i></div>
+    </div>
+    <div class="promo dark-tile reveal">
+      <h3 data-i18n="rt_node">Node.js 託管</h3>
+      <p>discord.js · Express · NestJS<br>npm / yarn / pnpm 全支援。</p>
+      <div class="links"><a href="#runtimes">進一步了解<i class="fa-solid fa-chevron-right"></i></a><a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">建立伺服器<i class="fa-solid fa-chevron-right"></i></a></div>
+      <div class="art"><i class="fa-brands fa-node-js" style="color:#3c873a"></i></div>
+    </div>
+    <div class="promo dark-tile reveal">
+      <h3 data-i18n="rt_mc">Minecraft 伺服器</h3>
+      <p>Paper · Spigot · Forge · Fabric<br>SFTP 傳輸與模組安裝。</p>
+      <div class="links"><a href="#runtimes">進一步了解<i class="fa-solid fa-chevron-right"></i></a><a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">建立伺服器<i class="fa-solid fa-chevron-right"></i></a></div>
+      <div class="art"><i class="fa-solid fa-cube" style="color:#5bba3a"></i></div>
+    </div>
+    <div class="promo light-tile reveal">
+      <h3 data-i18n="rt_java">Java 託管</h3>
+      <p>JDK 8 / 17 / 21<br>JVM 記憶體自動優化。</p>
+      <div class="links"><a href="#runtimes">進一步了解<i class="fa-solid fa-chevron-right"></i></a><a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">建立伺服器<i class="fa-solid fa-chevron-right"></i></a></div>
+      <div class="art"><i class="fa-brands fa-java" style="color:#e76f00"></i></div>
+    </div>
+    <div class="promo light-tile reveal">
+      <h3 data-i18n="feat_2_title">Pterodactyl 控制面板</h3>
+      <p data-i18n="feat_2_desc">採用業界廣泛使用的 Pterodactyl 面板，即時監控 CPU 與記憶體使用率，並提供主控台與日誌存取。</p>
+      <div class="links"><a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">開啟面板<i class="fa-solid fa-chevron-right"></i></a></div>
+      <div class="art"><i class="fa-solid fa-gauge-high" style="color:#1d1d1f"></i></div>
+    </div>
+    <div class="promo dark-tile reveal">
+      <h3 data-i18n="feat_3_title">Discord 技術支援社群</h3>
+      <p data-i18n="feat_3_desc">遇到架設瓶頸？我們的社群擁有活躍的管理員與開發者夥伴，能夠隨時在 Discord 提供技術協助。</p>
+      <div class="links"><a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">加入社群<i class="fa-solid fa-chevron-right"></i></a></div>
+      <div class="art"><i class="fa-brands fa-discord" style="color:#5865f2"></i></div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head reveal">
+      <h2 data-i18n="faq_title">常見問題解答</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span data-i18n="faq_1_q">如何開始建立我的第一個免費伺服器？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="ans" data-i18n="faq_1_a">請點擊頁面上的「加入 Discord」按鈕進入 WayHost 官方社群。在 Discord 頻道中點擊開服指示完成驗證，即可自動取得控制面板帳號並部署資源。</div>
+      </details>
+      <details>
+        <summary><span data-i18n="faq_2_q">伺服器節點有哪些限制？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="ans"><span data-i18n="faq_2_a">請查看服務條款</span> <a href="https://terms.wayhost.cc.cd/" target="_blank" rel="noopener noreferrer">terms.wayhost.cc.cd</a></div>
+      </details>
+      <details>
+        <summary><span data-i18n="faq_3_q">我可以上傳模組或安裝特定的 Pip / NPM 套件嗎？</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="ans" data-i18n="faq_3_a">可以！您可以自由安裝第三方 Python / Node.js 庫，或是上傳 Minecraft 插件與 Mod 檔案。</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta reveal">
+    <h2 data-i18n="cta_title">立即開始使用 WayHost</h2>
+    <p data-i18n="cta_desc">加入 WayHost 官方 Discord 社群，即可建立您的免費伺服器，開始部署應用程式。</p>
+    <a class="btn" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i><span data-i18n="cta_btn">加入 Discord 建立伺服器</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <p class="foot-note">WayHost 提供完全免費的雲端託管服務，支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器。節點遍佈美國、台灣與馬來西亞，服務狀態每 5 分鐘即時檢查。實際可用資源依服務條款與節點負載為準。</p>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>服務</h4>
+        <a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">控制面板</a>
+        <a href="https://status.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">服務狀態</a>
+        <a href="https://stat.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">節點監控</a>
+      </div>
+      <div class="foot-col">
+        <h4>支援環境</h4>
+        <a href="#runtimes">Python 託管</a>
+        <a href="#runtimes">Node.js 託管</a>
+        <a href="#runtimes">Java 託管</a>
+        <a href="#runtimes">Minecraft 伺服器</a>
+      </div>
+      <div class="foot-col">
+        <h4>資源</h4>
+        <a href="https://docs.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">教學文檔</a>
+        <a href="https://terms.wayhost.cc.cd" target="_blank" rel="noopener noreferrer">服務條款</a>
+        <a href="#faq">常見問題</a>
+      </div>
+      <div class="foot-col">
+        <h4>社群</h4>
+        <a href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener noreferrer">Discord 社群</a>
+        <a href="#features">服務特色</a>
+        <a href="#nodes">即時狀態</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>Copyright © <span id="year"></span> WayHost. All rights reserved.</span>
+      <span>US ×2 · Taiwan ×1 · Malaysia ×1</span>
+    </div>
+  </div>
+</footer>
 
 <script>
-const I = {
-  pc:'<svg viewBox="0 0 48 48"><rect x="5" y="6" width="38" height="28" rx="3" fill="#dfe9f5" stroke="#5a6b80" stroke-width="2"/><rect x="9" y="10" width="30" height="20" fill="#2f6fd0"/><path d="M9 26 Q20 16 30 22 Q36 26 39 24 L39 30 L9 30Z" fill="#5da832"/><rect x="19" y="36" width="10" height="4" fill="#8a97a8"/><rect x="13" y="40" width="22" height="3" rx="1" fill="#aab6c6"/></svg>',
-  note:'<svg viewBox="0 0 48 48"><path d="M12 4h17l8 8v32H12Z" fill="#fff" stroke="#7a8aa0" stroke-width="2"/><path d="M29 4v8h8" fill="#dbe7f5" stroke="#7a8aa0" stroke-width="2"/><path d="M17 19h15M17 25h15M17 31h10" stroke="#4a90d9" stroke-width="2.4" stroke-linecap="round"/></svg>',
-  panel:'<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="3" fill="#f4f2e7" stroke="#8a7f5c" stroke-width="2"/><rect x="6" y="8" width="36" height="9" fill="#2f6fd0"/><circle cx="15" cy="26" r="5" fill="#f7b733" stroke="#b97e10" stroke-width="1.6"/><path d="M15 23v3l2 2" stroke="#7a5200" stroke-width="1.8" fill="none"/><path d="M26 23h11M26 29h11M12 36h24" stroke="#8a97a8" stroke-width="2.4" stroke-linecap="round"/></svg>',
-  chat:'<svg viewBox="0 0 48 48"><path d="M8 8h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-10 8v-8H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" fill="#5865f2"/><circle cx="16" cy="21" r="3" fill="#fff"/><circle cx="24" cy="21" r="3" fill="#fff"/><circle cx="32" cy="21" r="3" fill="#fff"/></svg>',
-  chart:'<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3" fill="#fff" stroke="#7a8aa0" stroke-width="2"/><path d="M12 36V24M20 36V16M28 36V27M36 36V12" stroke="#39a53d" stroke-width="5" stroke-linecap="round"/></svg>',
-  doc:'<svg viewBox="0 0 48 48"><path d="M4 14a3 3 0 0 1 3-3h12l4 5h18a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="#f9d976" stroke="#c9a227" stroke-width="2"/><path d="M4 20h40v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="#fbe38e" stroke="#c9a227" stroke-width="2"/></svg>',
-  film:'<svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="3" fill="#26324a"/><path d="M11 9v30M37 9v30" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><path d="M20 17l12 7-12 7Z" fill="#fff"/></svg>',
-  bin:'<svg viewBox="0 0 48 48"><path d="M13 14h22l-2.5 28a3 3 0 0 1-3 2.7h-11a3 3 0 0 1-3-2.7Z" fill="#cfd8e3" stroke="#7a8aa0" stroke-width="2"/><path d="M9 14h30M19 14v-3a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3" stroke="#7a8aa0" stroke-width="2.4" fill="none"/><path d="M19 20l1 17M29 20l-1 17" stroke="#93a5ba" stroke-width="2.2"/></svg>',
-  globe:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#4a90d9" stroke="#1f5fc4" stroke-width="2"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36" stroke="#dff2fb" stroke-width="2" fill="none"/></svg>',
-  heart:'<svg viewBox="0 0 48 48"><path d="M24 42S6 29 6 16.5A9.5 9.5 0 0 1 24 11a9.5 9.5 0 0 1 18 5.5C42 29 24 42 24 42Z" fill="#e84a6f" stroke="#b02a4a" stroke-width="2"/></svg>'
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// scroll reveal
+const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// film play/pause
+const promo = document.getElementById('promo');
+const filmBtn = document.getElementById('film-btn');
+function syncFilmBtn() {
+    filmBtn.innerHTML = '<i class="fa-solid fa-' + (promo.paused ? 'play' : 'pause') + '"></i>';
+}
+filmBtn.addEventListener('click', () => { promo.paused ? promo.play() : promo.pause(); });
+promo.addEventListener('play', syncFilmBtn);
+promo.addEventListener('pause', syncFilmBtn);
+syncFilmBtn();
+
+function switchRuntime(key) {
+    document.querySelectorAll('.runtime-content').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('content-' + key).classList.remove('hidden');
+    document.getElementById('btn-' + key).classList.add('active');
+}
+
+const translations = {
+            'zh-TW': {
+                page_title: 'WayHost｜免費雲端託管服務',
+                top_banner_text: '無需信用卡，永久免費使用',
+                top_banner_cta: '加入 Discord 建立伺服器',
+                nav_nodes: '服務狀態',
+                nav_runtimes: '支援環境',
+                nav_features: '服務特色',
+                nav_faq: '常見問題',
+                nav_discord: 'Discord 社群',
+                nav_create: '立即建立伺服器',
+                hero_status: '系統正常運作',
+                hero_status_issue: '部分服務異常',
+                hero_title_1: '穩定可靠的免費雲端託管',
+                hero_title_2: '全天候運行，值得信賴',
+                hero_desc: 'WayHost 為開發者、學生與社群提供完全免費的託管服務。支援 Python、Node.js、Java 應用程式與 Minecraft 伺服器，節點遍佈美國、台灣與馬來西亞，24 小時不間斷運行。',
+                hero_btn_discord: '加入 Discord 建立伺服器',
+                hero_btn_nodes: '查看即時服務狀態',
+                stat_nodes: '服務節點', stat_regions: '國家 / 地區', stat_uptime: '全天候運行', stat_price: '完全免費',
+                nodes_title: '服務狀態',
+                nodes_subtitle: '節點：美國 ×2、台灣 ×1、馬來西亞 ×1。以下為各項服務的即時狀態，由 Upptime 監控',
+                nodes_refresh: '每 5 分鐘即時檢查',
+                th_region: '',
+                th_location: '服務',
+                th_env: '網址',
+                th_latency: '回應時間 (24h)',
+                th_uptime: '可用率 (24h)',
+                th_status: '狀態',
+                loc_tw: '台灣',
+                loc_us: '美國',
+                loc_my: '馬來西亞',
+                loc_au: '澳洲',
+                env_all: '全環境支援',
+                status_online: '正常運作',
+                status_offline: '離線',
+                status_pending: '檢查中',
+                status_maint: '維護中',
+                status_checking: '載入中…',
+                hw_ram: 'DDR3 / DDR4 記憶體',
+                hw_ssd: 'NVMe 高速固態硬碟',
+                nodes_apply: '申請開服配額',
+                runtimes_title: '完整支援熱門開發環境',
+                runtimes_subtitle: '開箱即用的開源 Console 面板，上傳檔案即可快速開服或發布程式',
+                rt_python: 'Python 託管',
+                rt_node: 'Node.js 託管',
+                rt_java: 'Java 託管',
+                rt_mc: 'Minecraft 伺服器',
+                code_py_pkg: '包管理：支援 requirements.txt 自動安裝',
+                code_node_pkg: '包管理：支援 npm / yarn / pnpm',
+                code_java_jvm: 'JVM 參數：自動配置記憶體優化旗標',
+                code_mc_sftp: '檔案管理：提供 SFTP 傳輸權限與模組安裝',
+                code_status: '狀態：24/7 背景運作',
+                feat_title: '為什麼選擇 WayHost？',
+                feat_subtitle: '簡潔透明的服務條款，沒有複雜的訂閱方案，為您提供安心的免費雲端體驗。',
+                feat_1_title: '完全免費，透明無隱藏費用',
+                feat_1_desc: '無需信用卡，沒有隱藏試用期或自動扣款。為個人專案、學生與社群玩家提供無負擔的主機。',
+                feat_2_title: 'Pterodactyl 控制面板',
+                feat_2_desc: '採用業界廣泛使用的 Pterodactyl 面板，即時監控 CPU 與記憶體使用率，並提供主控台與日誌存取。',
+                feat_3_title: 'Discord 技術支援社群',
+                feat_3_desc: '遇到架設瓶頸？我們的社群擁有活躍的管理員與開發者夥伴，能夠隨時在 Discord 提供技術協助。',
+                faq_title: '常見問題解答',
+                faq_1_q: '如何開始建立我的第一個免費伺服器？',
+                faq_1_a: '請點擊頁面上的「加入 Discord」按鈕進入 WayHost 官方社群。在 Discord 頻道中點擊開服指示完成驗證，即可自動取得控制面板帳號並部署資源。',
+                faq_2_q: '伺服器節點有哪些限制？',
+                faq_2_badge: '規章條款',
+                faq_2_a: '請查看服務條款',
+                faq_3_q: '我可以上傳模組或安裝特定的 Pip / NPM 套件嗎？',
+                faq_3_a: '可以！您可以自由安裝第三方 Python / Node.js 庫，或是上傳 Minecraft 插件與 Mod 檔案。',
+                cta_title: '立即開始使用 WayHost',
+                cta_desc: '加入 WayHost 官方 Discord 社群，即可建立您的免費伺服器，開始部署應用程式。',
+                cta_btn: '加入 Discord 建立伺服器'
+            },
+            'zh-CN': {
+                page_title: 'WayHost｜免费云端托管服务',
+                top_banner_text: '无需信用卡，永久免费使用',
+                top_banner_cta: '加入 Discord 创建服务器',
+                nav_nodes: '服务状态',
+                nav_runtimes: '支持环境',
+                nav_features: '服务特色',
+                nav_faq: '常见问题',
+                nav_discord: 'Discord 社区',
+                nav_create: '立即创建服务器',
+                hero_status: '系统正常运行',
+                hero_status_issue: '部分节点异常',
+                hero_title_1: '稳定可靠的免费云端托管',
+                hero_title_2: '全天候运行，值得信赖',
+                hero_desc: 'WayHost 为开发者、学生与社区提供完全免费的托管服务。支持 Python、Node.js、Java 应用程序与 Minecraft 服务器，节点遍布美国、台湾与马来西亚，24 小时不间断运行。',
+                hero_btn_discord: '加入 Discord 创建服务器',
+                hero_btn_nodes: '查看实时服务状态',
+                stat_nodes: '服务节点', stat_regions: '国家 / 地区', stat_uptime: '全天候运行', stat_price: '完全免费',
+                nodes_title: '服务状态',
+                nodes_subtitle: '节点：美国 ×2、台湾 ×1、马来西亚 ×1。以下为各项服务的实时状态，由 Upptime 监控',
+                nodes_refresh: '每 5 分钟实时检查',
+                th_region: '',
+                th_location: '服务',
+                th_env: '网址',
+                th_latency: '响应时间 (24h)',
+                th_uptime: '可用率 (24h)',
+                th_status: '状态',
+                loc_tw: '台湾',
+                loc_us: '美国',
+                loc_my: '马来西亚',
+                loc_au: '澳大利亚',
+                env_all: '全环境支持',
+                status_online: '正常运行',
+                status_offline: '离线',
+                status_pending: '检查中',
+                status_maint: '维护中',
+                status_checking: '加载中…',
+                hw_ram: 'DDR3 . DDR4 快速内存',
+                hw_ssd: 'NVMe 高速固态硬盘',
+                nodes_apply: '申请开服配额',
+                runtimes_title: '完整支持热门开发环境',
+                runtimes_subtitle: '开箱即用的开源 Console 面板，上传文件即可快速开服或发布程序',
+                rt_python: 'Python 托管',
+                rt_node: 'Node.js 托管',
+                rt_java: 'Java 托管',
+                rt_mc: 'Minecraft 服务器',
+                code_py_pkg: '包管理：支持 requirements.txt 自动安装',
+                code_node_pkg: '包管理：支持 npm / yarn / pnpm',
+                code_java_jvm: 'JVM 参数：自动配置内存优化参数',
+                code_mc_sftp: '文件管理：提供 SFTP 传输权限与模组安装',
+                code_status: '状态：24/7 后台运行',
+                feat_title: '为什么选择 WayHost？',
+                feat_subtitle: '我们剔除复杂的订阅条款，为开发者提供干净、透明的免费云端体验。',
+                feat_1_title: '真正 100% 免费',
+                feat_1_desc: '无需信用卡，没有隐藏试用期或自动扣款。为个人项目、学生与社区玩家提供无负担的主机。',
+                feat_2_title: '翼龙控制面板 (Pterodactyl)',
+                feat_2_desc: '使用业界权威控制台。实时监控 CPU 与 RAM 资源使用率，轻松访问主机控制台与日志。',
+                feat_3_title: 'Discord 技术支持社区',
+                feat_3_desc: '遇到搭建瓶颈？我们的社区拥有活跃的管理员与开发者伙伴，能够随时在 Discord 提供技术协助。',
+                faq_title: '常见问题解答',
+                faq_1_q: '如何开始创建我的第一个免费服务器？',
+                faq_1_a: '请点击页面上的“加入 Discord”按钮进入 WayHost 官方社区。在 Discord 频道中点击开服指引完成验证，即可自动获取控制面板账号并部署资源。',
+                faq_2_q: '服务器节点有哪些限制？',
+                faq_2_badge: '规章条款',
+                faq_2_a: '请查看服务条款',
+                faq_3_q: '我可以上传模组或安装特定的 Pip / NPM 包吗？',
+                faq_3_a: '可以！您可以自由安装第三方 Python / Node.js 库，或是上传 Minecraft 插件与 Mod 文件。',
+                cta_title: '立即开始使用 WayHost',
+                cta_desc: '加入 WayHost 官方 Discord 社区，即可创建您的免费服务器，开始部署应用程序。',
+                cta_btn: '加入 Discord 创建服务器'
+            },
+            'en': {
+                page_title: 'WayHost | Free Cloud Hosting Service',
+                top_banner_text: 'No credit card required, free forever',
+                top_banner_cta: 'Join Discord to Create a Server',
+                nav_nodes: 'Status',
+                nav_runtimes: 'Runtimes',
+                nav_features: 'Features',
+                nav_faq: 'FAQ',
+                nav_discord: 'Discord',
+                nav_create: 'Create Server',
+                hero_status: 'All Systems Operational',
+                hero_status_issue: 'Some Services Degraded',
+                hero_title_1: 'Reliable Free Cloud Hosting',
+                hero_title_2: 'Running Around the Clock',
+                hero_desc: 'WayHost provides completely free hosting for developers, students, and communities. Deploy Python, Node.js, and Java applications or Minecraft servers on nodes across the United States, Taiwan, and Malaysia, running 24 hours a day.',
+                hero_btn_discord: 'Join Discord to Create a Server',
+                hero_btn_nodes: 'View Live Service Status',
+                stat_nodes: 'Service Nodes', stat_regions: 'Countries / Regions', stat_uptime: 'Always Online', stat_price: 'Completely Free',
+                nodes_title: 'Service Status',
+                nodes_subtitle: 'Nodes: US ×2, Taiwan ×1, Malaysia ×1. Live status of each service, monitored by Upptime',
+                nodes_refresh: 'Live checks every 5 minutes',
+                th_region: '',
+                th_location: 'Service',
+                th_env: 'URL',
+                th_latency: 'Response Time (24h)',
+                th_uptime: 'Uptime',
+                th_status: 'Status',
+                loc_tw: 'Taiwan',
+                loc_us: 'United States',
+                loc_my: 'Malaysia',
+                loc_au: 'Australia',
+                env_all: 'All Environments',
+                status_online: 'Operational',
+                status_offline: 'Offline',
+                status_pending: 'Checking',
+                status_maint: 'Maintenance',
+                status_checking: 'Loading…',
+                hw_ram: 'DDR3 / DDR4 High-Speed RAM',
+                hw_ssd: 'NVMe High-Speed SSD',
+                nodes_apply: 'Request Server Quota',
+                runtimes_title: 'Full Support for Popular Runtimes',
+                runtimes_subtitle: 'Out-of-the-box open-source console panel. Upload your files and launch in seconds.',
+                rt_python: 'Python Hosting',
+                rt_node: 'Node.js Hosting',
+                rt_java: 'Java Hosting',
+                rt_mc: 'Minecraft Server',
+                code_py_pkg: 'Packages: Auto-install via requirements.txt',
+                code_node_pkg: 'Packages: Supports npm / yarn / pnpm',
+                code_java_jvm: 'JVM Flags: Pre-configured memory optimization',
+                code_mc_sftp: 'File Manager: Full SFTP access & mod support',
+                code_status: 'Status: 24/7 Background Uptime',
+                feat_title: 'Why Choose WayHost?',
+                feat_subtitle: 'No complicated subscriptions. Just a clean, transparent, and free cloud experience.',
+                feat_1_title: 'Truly 100% Free',
+                feat_1_desc: 'No credit card, hidden trials, or surprise charges. Hassle-free hosting for personal projects, students, and gamers.',
+                feat_2_title: 'Pterodactyl Panel',
+                feat_2_desc: 'Industry-standard control panel. Monitor CPU & RAM in real time and access console logs effortlessly.',
+                feat_3_title: 'Discord Support Community',
+                feat_3_desc: 'Need help setting up? Our active admins and developer community are ready to assist you on Discord.',
+                faq_title: 'Frequently Asked Questions',
+                faq_1_q: 'How do I create my first free server?',
+                faq_1_a: 'Click the "Join Discord" button to enter the official WayHost community. Follow the verification instructions in the channel to get your panel account and deploy resources.',
+                faq_2_q: 'What are the node restrictions?',
+                faq_2_badge: 'Terms',
+                faq_2_a: 'Please review our Terms of Service at',
+                faq_3_q: 'Can I upload mods or install custom Pip / NPM packages?',
+                faq_3_a: 'Yes! You can freely install third-party Python/Node.js packages or upload Minecraft plugins and mods.',
+                cta_title: 'Get Started with WayHost',
+                cta_desc: 'Join the official WayHost Discord community to create your free server and start deploying your applications.',
+                cta_btn: 'Join Discord to Create a Server'
+            }
+        };
+
+const UPPTIME_SUMMARY = 'https://raw.githubusercontent.com/Wayne27304/wayne27304.github.io/master/history/summary.json';
+const SERVICE_NAMES = {
+    '官網':     { 'zh-TW': '官網',     'zh-CN': '官网',     'en': 'Website' },
+    '面板':     { 'zh-TW': '面板',     'zh-CN': '面板',     'en': 'Panel' },
+    '服務條款': { 'zh-TW': '服務條款', 'zh-CN': '服务条款', 'en': 'Terms of Service' },
+    'discord':  { 'zh-TW': 'Discord',  'zh-CN': 'Discord',  'en': 'Discord' },
+    '教學文檔': { 'zh-TW': '教學文檔', 'zh-CN': '教学文档', 'en': 'Documentation' },
+    'komari':   { 'zh-TW': 'Komari 監控', 'zh-CN': 'Komari 监控', 'en': 'Komari Monitor' },
+    '狀態頁':   { 'zh-TW': '狀態頁',   'zh-CN': '状态页',   'en': 'Status Page' }
 };
+let services = null;
 
-const APPS = {
-  about:{title:'自我介紹 - 記事本',icon:'note',label:'自我介紹.txt',w:560,h:520,menu:true,body:`
-    <div class="about-head"><div class="avatar-big">W</div>
-      <div><h2>Wayne</h2><p>WayHost 站長 · 免費託管服務經營者</p></div></div>
-    <p>哈囉，我是 <b>Wayne</b>，歡迎來到我的個人網站。這台「電腦」是我自己架的，開機動畫、桌面、視窗都是真的可以點、可以拖的，慢慢逛。</p>
-    <p>我經營 <b>WayHost</b>，一個完全免費的雲端託管服務，讓大家不用花錢就能跑自己的 Discord Bot、網站和 Minecraft 伺服器。從節點、面板、狀態監控到 DDoS 防護，都是我一手維護的。</p>
-    <h3>我的主機們</h3>
-    <ul>
-      <li>WayHost 節點：美國 ×2、台灣 ×1、馬來西亞 ×1</li>
-      <li>支援 Python、Node.js、Java 與 Minecraft 伺服器</li>
-      <li>24 小時運行，狀態公開監控中（點桌面「服務狀態」看即時數據）</li>
-    </ul>
-    <h3>找我</h3>
-    <p>
-      <a class="xpbtn" href="https://panel.wayhost.cc.cd/go/discord" target="_blank" rel="noopener">加入 Discord 社群</a>
-      <a class="xpbtn" href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener">開啟控制面板</a>
-      <a class="xpbtn" href="https://github.com/Wayne27304" target="_blank" rel="noopener">我的 GitHub</a>
-    </p>
-    <p style="color:#666">Discord：wayne273043<br>想免費開一台伺服器？先加入 Discord，照著開服指示走就好。</p>`},
-  pc:{title:'我的電腦',icon:'pc',label:'我的電腦',w:560,h:480,menu:true,body:`
-    <h2>系統資訊</h2>
-    <table class="spec">
-      <tr><td>系統</td><td>WayHost XP 個人網站版（Service Pack 免費）</td></tr>
-      <tr><td>使用者</td><td>Wayne（系統管理員）</td></tr>
-      <tr><td>服務</td><td>WayHost 免費雲端託管</td></tr>
-      <tr><td>節點</td><td>美國 ×2、台灣 ×1、馬來西亞 ×1</td></tr>
-      <tr><td>執行環境</td><td>Python / Node.js / Java / Minecraft</td></tr>
-      <tr><td>費用</td><td>完全免費，不用信用卡</td></tr>
-    </table>
-    <h3>本機磁碟</h3>
-    <table class="spec">
-      <tr><td>面板 (P:)</td><td><a href="https://panel.wayhost.cc.cd" target="_blank" rel="noopener">panel.wayhost.cc.cd</a> — 管理你的伺服器</td></tr>
-      <tr><td>監控 (S:)</td><td><a href="https://stat.wayhost.cc.cd" target="_blank" rel="noopener">stat.wayhost.cc.cd</a> — 節點即時狀態</td></tr>
-      <tr><td>文件 (D:)</td><td><a href="https://docs.wayhost.cc.cd" target="_blank" rel="noopener">docs.wayhost.cc.cd</a> — 使用教學</td></tr>
-      <tr><td>條款 (T:)</td><td><a href="https://terms.wayhost.cc.cd/" target="_blank" rel="noopener">terms.wayhost.cc.cd</a> — 服務條款</td></tr>
-    </table>`},
-  status:{title:'服務狀態 - 即時監控',icon:'chart',label:'服務狀態',w:520,h:520,menu:true,body:`
-    <h2>服務狀態</h2>
-    <p>即時讀取 Upptime 監控資料，每 30 秒自動更新。完整歷史紀錄看 <a href="https://status.wayhost.cc.cd" target="_blank" rel="noopener">status.wayhost.cc.cd</a>。</p>
-    <div id="svc-list"><p style="color:#666">正在連線到監控伺服器…</p></div>
-    <p id="svc-updated" style="color:#888;font-size:12px"></p>`},
-  panel:{title:'WayHost 控制面板',icon:'panel',label:'控制面板',link:'https://panel.wayhost.cc.cd'},
-  discord:{title:'Discord 社群',icon:'chat',label:'Discord 社群',link:'https://panel.wayhost.cc.cd/go/discord'},
-  docs:{title:'使用文件',icon:'doc',label:'使用文件',link:'https://docs.wayhost.cc.cd'},
-  video:{title:'WayHost 宣傳片 - Windows Media Player',icon:'film',label:'宣傳片.wmv',w:640,h:470,body:`
-    <video class="promo" src="promo.mp4" poster="promo-poster.jpg" controls playsinline></video>
-    <p style="margin-top:9px;color:#444">WayHost 官方宣傳片。免費、快速、24 小時穩定運行。</p>`},
-  bin:{title:'資源回收筒',icon:'bin',label:'資源回收筒',w:460,h:340,menu:true,body:`
-    <h2>資源回收筒</h2>
-    <table class="spec">
-      <tr><td>舊版網站設計</td><td>已刪除（太醜了，換成 XP）</td></tr>
-      <tr><td>深色霓虹風</td><td>已刪除</td></tr>
-      <tr><td>蘋果風版面</td><td>已刪除</td></tr>
-    </table>
-    <p style="margin-top:10px;color:#666">回收筒已清空。這個桌面就是新版，謝謝收看。</p>`}
-};
-const DESKTOP = ['pc','about','status','panel','discord','docs','video','bin'];
-const SM_LEFT = [
-  ['about','自我介紹','認識 Wayne'],
-  ['panel','控制面板','管理你的伺服器'],
-  ['discord','Discord 社群','免費開服從這裡開始'],
-  ['video','宣傳片','WayHost 官方影片']
-];
-const SM_RIGHT = [
-  ['pc','我的電腦'],['status','服務狀態'],['docs','使用文件'],['bin','資源回收筒']
-];
-
-const $ = s => document.querySelector(s);
-let zTop = 10, cascade = 0;
-const openWins = {};   // id -> {el, task, minimized, prevRect}
-
-function focusWin(id){
-  for (const k in openWins){
-    openWins[k].el.classList.toggle('inactive', k !== id);
-    openWins[k].task.classList.toggle('active', k === id && !openWins[k].minimized);
-  }
-  if (openWins[id]) openWins[id].el.style.zIndex = ++zTop;
+function tr(key) {
+    const dict = translations[document.documentElement.lang] || translations['zh-TW'];
+    return dict[key] || key;
 }
-function openApp(id){
-  const app = APPS[id];
-  if (app.link){ window.open(app.link, '_blank', 'noopener'); return; }
-  if (openWins[id]){
-    const w = openWins[id];
-    w.minimized = false; w.el.style.display = 'flex'; focusWin(id); return;
-  }
-  const desk = $('#desktop');
-  const W = Math.min(app.w || 540, desk.clientWidth - 16);
-  const H = Math.min(app.h || 460, desk.clientHeight - 16);
-  const off = (cascade++ % 6) * 26;
-  const el = document.createElement('div');
-  el.className = 'win';
-  el.style.cssText = `width:${W}px;height:${H}px;left:${Math.max(6,(desk.clientWidth-W)/2 + off - 40)}px;top:${Math.max(6,(desk.clientHeight-H)/2 + off - 50)}px;z-index:${++zTop}`;
-  el.innerHTML = `
-    <div class="titlebar">${I[app.icon]}<span class="t">${app.title}</span>
-      <span class="tbtns">
-        <button class="tbtn" data-act="min" title="最小化">_</button>
-        <button class="tbtn" data-act="max" title="最大化">▢</button>
-        <button class="tbtn close" data-act="close" title="關閉">✕</button>
-      </span></div>
-    ${app.menu ? '<div class="menubar"><span>檔案(F)</span><span>編輯(E)</span><span>檢視(V)</span><span>說明(H)</span></div>' : ''}
-    <div class="winbody">${app.body}</div>`;
-  $('#windows').appendChild(el);
 
-  const task = document.createElement('button');
-  task.className = 'task active';
-  task.innerHTML = `${I[app.icon]}<span>${app.title}</span>`;
-  $('#tasks').appendChild(task);
-  openWins[id] = {el, task, minimized:false, maxed:false, prevRect:null};
+function statusPill(status) {
+    const map = { up: 'status_online', down: 'status_offline', degraded: 'status_maint' };
+    const cls = map[status] ? status : 'unknown';
+    const label = map[status] ? tr(map[status]) : (status || '?');
+    return '<span class="pill ' + cls + '"><i></i>' + label + '</span>';
+}
 
-  el.addEventListener('pointerdown', () => focusWin(id));
-  task.addEventListener('click', () => {
-    const w = openWins[id];
-    if (w.minimized){ w.minimized = false; el.style.display = 'flex'; focusWin(id); }
-    else if (el.classList.contains('inactive')) focusWin(id);
-    else { w.minimized = true; el.style.display = 'none'; task.classList.remove('active'); }
-  });
-  el.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation();
-    const w = openWins[id];
-    if (b.dataset.act === 'close'){
-      el.remove(); task.remove(); delete openWins[id];
-      const rest = Object.keys(openWins);
-      if (rest.length) focusWin(rest[rest.length-1]);
-    } else if (b.dataset.act === 'min'){
-      w.minimized = true; el.style.display = 'none'; task.classList.remove('active');
+function renderNodes() {
+    const body = document.getElementById('nodes-body');
+    if (!services) {
+        body.innerHTML = '<tr><td colspan="5" class="empty">' + tr('status_checking') + '</td></tr>';
+    } else if (!services.length) {
+        body.innerHTML = '<tr><td colspan="5" class="empty"><a href="https://status.wayhost.cc.cd" target="_blank">status.wayhost.cc.cd</a></td></tr>';
     } else {
-      if (!w.maxed){
-        w.prevRect = el.style.cssText;
-        el.style.cssText = `left:0;top:0;width:100%;height:100%;z-index:${el.style.zIndex};border-radius:0`;
-        w.maxed = true;
-      } else { el.style.cssText = w.prevRect; w.maxed = false; }
+        const lang = document.documentElement.lang || 'zh-TW';
+        body.innerHTML = services.map(svc => {
+            const name = (SERVICE_NAMES[svc.slug] || {})[lang] || svc.name;
+            const host = svc.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+            const ping = svc.timeDay != null ? svc.timeDay + ' ms' : '—';
+            const up = svc.uptimeDay || '—';
+            return '<tr>' +
+                '<td><div class="svc"><img src="' + svc.icon + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' + name + '</div></td>' +
+                '<td><a class="host" href="' + svc.url + '" target="_blank">' + host + '</a></td>' +
+                '<td class="num">' + ping + '</td>' +
+                '<td class="num dim">' + up + '</td>' +
+                '<td>' + statusPill(svc.status) + '</td></tr>';
+        }).join('');
     }
-  }));
-  // 拖曳
-  const bar = el.querySelector('.titlebar');
-  bar.addEventListener('pointerdown', e => {
-    if (e.target.closest('.tbtn') || openWins[id].maxed) return;
-    const sx = e.clientX - el.offsetLeft, sy = e.clientY - el.offsetTop;
-    const move = ev => {
-      el.style.left = Math.min(Math.max(-el.offsetWidth + 90, ev.clientX - sx), desk.clientWidth - 60) + 'px';
-      el.style.top  = Math.min(Math.max(0, ev.clientY - sy), desk.clientHeight - 34) + 'px';
-    };
-    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
-    addEventListener('pointermove', move); addEventListener('pointerup', up);
-  });
-  bar.addEventListener('dblclick', e => {
-    if (!e.target.closest('.tbtn')) el.querySelector('[data-act="max"]').click();
-  });
-  focusWin(id);
-  if (id === 'status') loadStatus();
+    const textEl = document.getElementById('hero-status-text');
+    const dotEl = document.getElementById('hero-status-dot');
+    let key = 'status_checking', cls = 'dot';
+    if (services && services.length) {
+        const allUp = services.every(svc => svc.status === 'up');
+        key = allUp ? 'hero_status' : 'hero_status_issue';
+        cls = 'dot ' + (allUp ? 'up' : 'warn');
+    }
+    textEl.setAttribute('data-i18n', key);
+    textEl.textContent = tr(key);
+    dotEl.className = cls;
 }
 
-/* 桌面圖示 */
-const iconsEl = $('#icons');
-DESKTOP.forEach(id => {
-  const app = APPS[id];
-  const b = document.createElement('button');
-  b.className = 'icon';
-  b.innerHTML = `${I[app.icon]}<span>${app.label}</span>`;
-  let lastTap = 0;
-  b.addEventListener('click', () => {
-    document.querySelectorAll('.icon.sel').forEach(x => x.classList.remove('sel'));
-    b.classList.add('sel');
-    const now = Date.now();
-    if (now - lastTap < 450 || matchMedia('(pointer:coarse)').matches) openApp(id);
-    lastTap = now;
-  });
-  iconsEl.appendChild(b);
-});
-$('#desktop').addEventListener('pointerdown', e => {
-  if (e.target.id === 'desktop' || e.target.id === 'bliss' || e.target.closest('#icons') === null && !e.target.closest('.win'))
-    document.querySelectorAll('.icon.sel').forEach(x => x.classList.remove('sel'));
-});
-
-/* 開始功能表 */
-function smItem(id, name, sub){
-  const a = document.createElement('button');
-  a.className = 'sm-item';
-  a.innerHTML = `${I[APPS[id].icon]}<span><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</span>`;
-  a.addEventListener('click', () => { toggleStart(false); openApp(id); });
-  return a;
-}
-SM_LEFT.forEach(([id,n,s]) => $('#sm-left').appendChild(smItem(id,n,s)));
-SM_RIGHT.forEach(([id,n]) => $('#sm-right').appendChild(smItem(id,n)));
-const sm = $('#startmenu');
-function toggleStart(force){
-  sm.classList.toggle('show', force !== undefined ? force : !sm.classList.contains('show'));
-}
-$('#startbtn').addEventListener('click', e => { e.stopPropagation(); toggleStart(); });
-document.addEventListener('pointerdown', e => {
-  if (sm.classList.contains('show') && !e.target.closest('#startmenu') && !e.target.closest('#startbtn')) toggleStart(false);
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleStart(false); });
-
-/* 時鐘 */
-function tick(){
-  const d = new Date();
-  let h = d.getHours(); const ap = h < 12 ? '上午' : '下午'; h = h % 12 || 12;
-  $('#clock').textContent = `${ap} ${h}:${String(d.getMinutes()).padStart(2,'0')}`;
-}
-tick(); setInterval(tick, 15000);
-
-/* 服務狀態（Upptime） */
-let statusTimer = null;
-async function loadStatus(){
-  const list = $('#svc-list'); if (!list) return;
-  try{
-    const res = await fetch('https://raw.githubusercontent.com/Wayne27304/wayne27304.github.io/master/history/summary.json?t=' + Date.now(), {cache:'no-store'});
-    if (!res.ok) throw new Error(res.status);
-    const svcs = await res.json();
-    await Promise.all(svcs.map(async s => {
-      try{
-        const y = await fetch('https://raw.githubusercontent.com/Wayne27304/wayne27304.github.io/master/history/' + encodeURIComponent(s.slug) + '.yml?t=' + Date.now(), {cache:'no-store'});
-        if (!y.ok) return;
-        const t = await y.text();
-        const st = t.match(/^status:\s*(\w+)/m), rt = t.match(/^responseTime:\s*(\d+)/m);
-        if (st) s.status = st[1];
-        if (rt) s.timeDay = Number(rt[1]);
-      }catch(e){}
-    }));
-    const names = {'官網':'官網','面板':'面板','服務條款':'服務條款','discord':'Discord','教學文檔':'教學文檔','komari':'Komari','狀態頁':'狀態頁'};
-    list.innerHTML = svcs.map(s => `
-      <div class="svc"><span class="dot ${s.status === 'up' ? 'up' : 'down'}"></span>
-      <b>${names[s.name] || s.name}</b>
-      <small>${s.status === 'up' ? '運作中' : '異常'}${s.uptimeDay ? ' · 可用率 ' + s.uptimeDay + '%' : ''}${s.timeDay ? ' · ' + s.timeDay + ' ms' : ''}</small></div>`).join('');
-    const u = $('#svc-updated');
-    if (u) u.textContent = '最後更新：' + new Date().toLocaleTimeString('zh-TW');
-  }catch(e){
-    list.innerHTML = '<p style="color:#a33">讀不到監控資料，請直接看 <a href="https://status.wayhost.cc.cd" target="_blank" rel="noopener">status.wayhost.cc.cd</a>。</p>';
-  }
-  clearTimeout(statusTimer);
-  statusTimer = setTimeout(() => { if (openWins.status && !openWins.status.minimized) loadStatus(); }, 30000);
+async function refreshNodes() {
+    try {
+        const res = await fetch(UPPTIME_SUMMARY + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.status);
+        const list = await res.json();
+        await Promise.all(list.map(async svc => {
+            try {
+                const y = await fetch('https://raw.githubusercontent.com/Wayne27304/wayne27304.github.io/master/history/' + encodeURIComponent(svc.slug) + '.yml?t=' + Date.now(), { cache: 'no-store' });
+                if (!y.ok) return;
+                const text = await y.text();
+                const status = text.match(/^status:\s*(\w+)/m);
+                const time = text.match(/^responseTime:\s*(\d+)/m);
+                if (status) svc.status = status[1];
+                if (time) svc.timeDay = Number(time[1]);
+            } catch (e) { /* keep summary values */ }
+        }));
+        services = list;
+    } catch (e) {
+        if (!services) services = [];
+    }
+    renderNodes();
 }
 
-/* 開機流程 */
-let booted = false;
-function enterDesktop(){
-  if (booted) return; booted = true;
-  $('#welcome').classList.add('gone');
-  $('#desktop').classList.add('show');
-  $('#taskbar').classList.add('show');
-  setTimeout(() => { $('#welcome').style.display = 'none'; openApp('about'); }, 420);
+function changeLanguage(lang) {
+    const dict = translations[lang] || translations['zh-TW'];
+    document.documentElement.lang = lang;
+    document.title = dict.page_title;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+    });
+    renderNodes();
+    localStorage.setItem('wayhost_lang', lang);
 }
-function bootSequence(){
-  booted = false;
-  const boot = $('#boot'), wel = $('#welcome');
-  boot.style.display = 'flex'; boot.classList.remove('gone');
-  wel.style.display = ''; wel.classList.remove('show','gone');
-  $('#desktop').classList.remove('show');
-  $('#taskbar').classList.remove('show');
-  const toWelcome = () => {
-    boot.classList.add('gone');
-    setTimeout(() => { boot.style.display = 'none'; wel.classList.add('show'); }, 460);
-    setTimeout(enterDesktop, 2100);
-  };
-  boot._timer = setTimeout(toWelcome, 2900);
-  boot.onclick = () => { clearTimeout(boot._timer); toWelcome(); };
-}
-bootSequence();
 
-/* 重新啟動 / 關機 */
-function shutdown(restart){
-  toggleStart(false);
-  const sd = $('#shutdown');
-  $('#sd-title').textContent = restart ? 'Windows 正在重新啟動…' : 'Windows 正在關機…';
-  $('#sd-sub').textContent = '正在儲存您的設定';
-  sd.classList.add('show');
-  setTimeout(() => {
-    if (restart){
-      sd.classList.remove('show');
-      Object.keys(openWins).forEach(id => { openWins[id].el.remove(); openWins[id].task.remove(); delete openWins[id]; });
-      cascade = 0; bootSequence();
+(function initLanguage() {
+    const savedLang = localStorage.getItem('wayhost_lang');
+    if (savedLang && translations[savedLang]) {
+        document.getElementById('lang-select').value = savedLang;
+        changeLanguage(savedLang);
     } else {
-      $('#sd-title').textContent = '現在您可以安全地關閉電腦了';
-      $('#sd-sub').textContent = '點一下畫面重新開機';
-      sd.onclick = () => { sd.onclick = null; sd.classList.remove('show');
-        Object.keys(openWins).forEach(id => { openWins[id].el.remove(); openWins[id].task.remove(); delete openWins[id]; });
-        cascade = 0; bootSequence(); };
+        const browserLang = navigator.language || navigator.userLanguage;
+        if (browserLang.startsWith('en')) {
+            document.getElementById('lang-select').value = 'en';
+            changeLanguage('en');
+        } else if (browserLang.toLowerCase().includes('cn') || browserLang.toLowerCase().includes('hans')) {
+            document.getElementById('lang-select').value = 'zh-CN';
+            changeLanguage('zh-CN');
+        } else {
+            renderNodes();
+        }
     }
-  }, 1700);
-}
-$('#btn-restart').addEventListener('click', () => shutdown(true));
-$('#btn-shutdown').addEventListener('click', () => shutdown(false));
+})();
+
+refreshNodes();
+setInterval(refreshNodes, 30000);
 </script>
 </body>
 </html>
